@@ -9,10 +9,11 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1196 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                   | Source |
 | ------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-11-29T04:43:14+00:00 | arxiv:2611.39332v1 | [Expressively Controllable Talking Face Generation via Identity-Aware AU Conditioning and Neutral-Reference Debiasing](papers/arxiv-2611-39332v1--689699a45fe2.md)      | arxiv  |
 | 2026-11-21T16:28:08+00:00 | arxiv:2611.28902v1 | [StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation](papers/arxiv-2611-28902v1--200e8e5fc406.md)                    | arxiv  |
 | 2026-11-13T19:13:17+00:00 | arxiv:2611.18866v1 | [Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation](papers/arxiv-2611-18866v1--4cf2499f07e8.md)                                          | arxiv  |
 | 2026-11-09T07:16:57+00:00 | arxiv:2611.11989v1 | [MUTE: Multi-Level Alignment Uncoupling Against Talking-Head Exploitation for Voice Protection](papers/arxiv-2611-11989v1--057de8ad4a74.md)                             | arxiv  |
@@ -42,7 +43,6 @@ The 30 most recent of 1196 papers. Every paper is listed in [papers.csv](papers.
 | 2026-09-03T00:00:00+00:00 | arxiv:2609.03992   | [Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex Dialogue Synthesis](papers/arxiv-2609-03992--32f31b5c9a95.md)                                           | arxiv  |
 | 2026-08-31T00:00:00+00:00 | arxiv:2609.00369   | [Puppeteer: Object-Grounded Posture-Aware Co-Speech Gesture Generation](papers/arxiv-2609-00369--6b3d5cf17089.md)                                                       | arxiv  |
 | 2026-08-31T00:00:00+00:00 | arxiv:2608.30951   | [Audio-Driven Adversarial Defense for 3D Talking Face Generation with totally Visual Fidelity Preservation](papers/arxiv-2608-30951--4f87c4d7f36f.md)                   | arxiv  |
-| 2026-08-27T00:00:00+00:00 | arxiv:2608.28693   | [RoboGesture: Real-Time Semantic-aligned Co-Speech Gestures Generation for Humanoid Interaction](papers/arxiv-2608-28693--cd4334028727.md)                              | arxiv  |
 
 <!-- papers-index:end -->
 
