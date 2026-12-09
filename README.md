@@ -9,10 +9,12 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1199 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                   | Source |
 | ------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-07T08:08:11+00:00 | arxiv:2612.10571v1 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](papers/arxiv-2612-10571v1--240ab2ea9b99.md)                                        | arxiv  |
+| 2026-12-05T08:44:53+00:00 | arxiv:2612.08696v1 | [D-CMEG: Learning Deformable Cross-Modal Emotion Graphs for Talking Head Emotion Editing](papers/arxiv-2612-08696v1--fd30c3101410.md)                                   | arxiv  |
 | 2026-11-29T04:43:14+00:00 | arxiv:2611.39332v1 | [Expressively Controllable Talking Face Generation via Identity-Aware AU Conditioning and Neutral-Reference Debiasing](papers/arxiv-2611-39332v1--689699a45fe2.md)      | arxiv  |
 | 2026-11-21T16:28:08+00:00 | arxiv:2611.28902v1 | [StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation](papers/arxiv-2611-28902v1--200e8e5fc406.md)                    | arxiv  |
 | 2026-11-13T19:13:17+00:00 | arxiv:2611.18866v1 | [Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation](papers/arxiv-2611-18866v1--4cf2499f07e8.md)                                          | arxiv  |
@@ -41,8 +43,6 @@ The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.
 | 2026-09-08T00:00:00+00:00 | arxiv:2609.08390   | [Noise Adaptive Streaming Audio-Visual Speech Token Enhancement for Robust Full-Duplex Spoken Dialogue Models](papers/arxiv-2609-08390--ed1014b87cd2.md)                | arxiv  |
 | 2026-09-05T00:00:00+00:00 | arxiv:2609.06144   | [TBDub: Production-Oriented Visual Dubbing](papers/arxiv-2609-06144--202ad9124f5d.md)                                                                                   | arxiv  |
 | 2026-09-03T00:00:00+00:00 | arxiv:2609.03992   | [Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex Dialogue Synthesis](papers/arxiv-2609-03992--32f31b5c9a95.md)                                           | arxiv  |
-| 2026-08-31T00:00:00+00:00 | arxiv:2609.00369   | [Puppeteer: Object-Grounded Posture-Aware Co-Speech Gesture Generation](papers/arxiv-2609-00369--6b3d5cf17089.md)                                                       | arxiv  |
-| 2026-08-31T00:00:00+00:00 | arxiv:2608.30951   | [Audio-Driven Adversarial Defense for 3D Talking Face Generation with totally Visual Fidelity Preservation](papers/arxiv-2608-30951--4f87c4d7f36f.md)                   | arxiv  |
 
 <!-- papers-index:end -->
 
