@@ -28,6 +28,17 @@ WORKFLOWS = Path(".github/workflows")
 CHECKOUT_TIMEOUT_MINUTES = 10
 SCRIPTS = Path(".github/scripts")
 PINNED_ACTION = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
+PINNED_USES_LINE = re.compile(
+    r"^\s*(?:- )?uses: (?P<action>[^@\s]+)@[0-9a-f]{40} # v(?P<major>\d+)\.\d+\.\d+$"
+)
+# First major release of each action whose action.yml runs on node24.
+NODE24_MAJOR = {
+    "actions/checkout": 5,
+    "actions/setup-python": 6,
+    "actions/upload-artifact": 6,
+    "actions/download-artifact": 7,
+    "peter-evans/create-pull-request": 8,
+}
 DIRTY_PATHS = (
     "papers",
     "papers.csv",
@@ -67,6 +78,11 @@ def test_actions_are_sha_pinned_and_jobs_and_steps_have_timeouts() -> None:
                 if step.get("uses", "").startswith("actions/checkout@"):
                     assert step["timeout-minutes"] == CHECKOUT_TIMEOUT_MINUTES
                     assert job["timeout-minutes"] > CHECKOUT_TIMEOUT_MINUTES
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if "uses:" in line:
+                match = PINNED_USES_LINE.fullmatch(line)
+                assert match, line
+                assert int(match["major"]) >= NODE24_MAJOR[match["action"]], line
 
 
 def test_ci_triggers_and_permissions_are_read_only() -> None:

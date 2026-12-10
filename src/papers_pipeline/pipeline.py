@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, time
 from pathlib import Path
+import re
 import shutil
 
 from papers_pipeline.adapters.base import Adapter
@@ -18,7 +19,7 @@ from papers_pipeline.convert import (
     InputMaterializer,
     convert_batch,
 )
-from papers_pipeline.errors import InfrastructureError
+from papers_pipeline.errors import InfrastructureError, PipelineError
 from papers_pipeline.fetch import FetchResult, fetch_all
 from papers_pipeline.formatting import format_changed
 from papers_pipeline.git import GitOperations
@@ -342,6 +343,82 @@ def has_more_work(
     """
     progressed = after.backfill != before.backfill or summary.succeeded > 0
     return progressed and (summary.pending > 0 or _backfill_incomplete(config, after))
+
+
+def remove_papers(root: Path, identifiers: Sequence[str]) -> list[Path]:
+    """Remove papers from the inventory and delete everything stored for them.
+
+    Each paper loses its row, markdown, figures, fixme marker and conversion
+    failures, and so does a copy converted under its versionless arXiv
+    identifier before its row learned the version, unless that identifier is
+    itself a remaining row. The README index and the
+    title index are regenerated as the nightly run does.
+
+    Args:
+        root: Repository root.
+        identifiers: Inventory identifiers of the papers to remove.
+
+    Returns:
+        Index files whose content changed, to be formatted.
+
+    Raises:
+        PipelineError: An identifier is not in the inventory; nothing changes.
+    """
+    inventory_path = root / "papers.csv"
+    inventory = read_inventory(inventory_path)
+    state_path = root / ".papers-state.yml"
+    state = load_state(state_path)
+    unknown = sorted(set(identifiers) - {paper.identifier for paper in inventory})
+    if unknown:
+        raise PipelineError(f"not in papers.csv: {', '.join(unknown)}")
+    removed = [paper for paper in inventory if paper.identifier in identifiers]
+    remaining = [paper for paper in inventory if paper.identifier not in identifiers]
+
+    readme = root / "README.md"
+    title_paths = title_index_paths(root, remaining)
+    before = _snapshot_files([readme, *title_paths])
+    write_index(root, remaining)
+    write_title_index(root, remaining)
+    # A year left without papers keeps no title index file.
+    for path in set(title_index_paths(root, inventory)) - set(title_paths):
+        path.unlink(missing_ok=True)
+    write_inventory(inventory_path, remaining)
+
+    copies = [
+        paper.model_copy(update={"identifier": re.sub(r"v\d+$", "", paper.identifier)})
+        for paper in removed
+        if paper.identifier.startswith("arxiv:")
+    ]
+    # A copy's identifier can still be a row of its own; its files stay.
+    kept = {paper.identifier for paper in remaining}
+    protected = {
+        path
+        for paper in remaining
+        for path in (
+            expected_markdown(root, paper),
+            expected_markdown(root, paper).with_suffix(".fixme.txt"),
+            expected_figures(root, paper),
+        )
+    }
+    for paper in [*removed, *copies]:
+        markdown = expected_markdown(root, paper)
+        for path in (markdown, markdown.with_suffix(".fixme.txt")):
+            if path not in protected:
+                path.unlink(missing_ok=True)
+        figures = expected_figures(root, paper)
+        if figures not in protected and figures.exists():
+            shutil.rmtree(figures)
+
+    deleted = {paper.identifier for paper in [*removed, *copies]} - kept
+    failures = {
+        identifier: attempts
+        for identifier, attempts in state.failures.items()
+        if identifier not in deleted
+    }
+    if failures != state.failures:
+        save_state(state_path, state.model_copy(update={"failures": failures}))
+
+    return [path for path, content in before.items() if _file_content(path) != content]
 
 
 def _backfill_incomplete(config: PipelineConfig, state: PipelineState) -> bool:

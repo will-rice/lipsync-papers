@@ -68,8 +68,8 @@ converted paper to its local markdown file. Run `papers-pipeline front-matter`
 to refresh the front matter of every converted paper from `papers.csv`.
 
 Figures are stored next to each paper in `<paper>.figures/`, downscaled to
-1024 px and recompressed as WebP, so the corpus never links to a source that
-could change. arXiv papers convert from arXiv's HTML with a pandoc filter that
+1024 px and recompressed as WebP (SVG figures are kept as is), so the corpus
+never links to a source that could change. arXiv papers convert from arXiv's HTML with a pandoc filter that
 writes numbered equations as display math; when arXiv has no HTML, ar5iv's
 rendering is used unless ar5iv grades it fatal. Every other PDF converts with
 docling, with OCR on so scanned papers work and formula recognition off because
@@ -77,6 +77,17 @@ it takes over a minute per equation on a CPU: display equations in those papers
 appear as `<!-- formula-not-decoded -->`. Run
 `papers-pipeline requeue-outdated` to delete conversions made before figures
 and equations were handled this way; the next nightly runs reconvert them.
+
+To drop papers from the corpus, run
+`uv run papers-pipeline remove <identifier>...` with identifiers from
+`papers.csv`, then commit the result. It removes each row and deletes the
+paper's markdown, figures and `.fixme.txt` marker, along with any copy
+converted under its versionless arXiv identifier (unless that identifier is
+still a row of `papers.csv`), forgets its conversion
+failures, and regenerates and formats the indexes. An identifier missing from
+`papers.csv` is an error, and nothing changes. Once committed, a dropped arXiv
+paper is removed from the alphaXiv folder by the next sync, which reads removed
+rows from the history of `papers.csv`.
 
 ## Configuration
 
@@ -92,8 +103,11 @@ Semantic Scholar reads its API key from `SEMANTIC_SCHOLAR_API_KEY` when
 with `secret_env: null` it runs unauthenticated at a shared, low rate limit.
 Other adapters use `secret_env: null`.
 
-Each arXiv run also sweeps papers updated inside its window, so a paper announced
-late, or one that gains a topic term in a later version, is still found. For
+Each arXiv run also sweeps papers updated inside its window, so a paper revised
+after its first version left the window, or one that gains a topic term in a
+later version, is still found. A single-version paper is found only while its
+submission date is inside the window; add one found later with
+`papers-pipeline add` (see [Run locally](#run-locally)). For
 Hugging Face, `max_pages` counts days, each read whole, because a day's list is
 ranked by live upvotes and a position in it does not survive between runs.
 
@@ -152,7 +166,17 @@ uv run papers-pipeline validate --config papers.yml
 uv run papers-pipeline nightly --config papers.yml
 uv run papers-pipeline format-corpus --shard-index 0 --shard-count 8
 uv run papers-pipeline front-matter
+uv run papers-pipeline add 2610.35144 --config papers.yml
 ```
+
+`papers-pipeline add <arxiv-id>...` adds specific arXiv papers whatever their
+dates, for example one the topic gate rejected before a change to `papers.yml`
+and that has since left the lookback window. It fetches the latest version of
+each ID from the arXiv API, applies the configured topic gate, merges accepted
+papers into `papers.csv` as the nightly run does, and rewrites the README and
+title indexes. It prints each ID arXiv does not know and each paper the gate
+rejects, adds neither, and then exits with status 1. Commit the result; the next
+nightly run converts the new papers.
 
 All tests use checked-in fixtures and run without source APIs or converter
 tools:
