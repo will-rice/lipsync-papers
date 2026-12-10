@@ -74,7 +74,6 @@ NEGATIVE_KEYWORDS = (
     "immersive analytics",
     "audio description text",
     "audio hallucination",
-    "audio language model",
     "membership inference attack",
     "binaural audio",
     "spatial audio",

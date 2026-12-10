@@ -80,6 +80,19 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             TopicDecision(True, "accepted"),
         ),
         (
+            "AUHead: Realistic Emotional Talking Head Generation via Action "
+            "Units Control",
+            "We leverage the generation abilities of large audio-language "
+            "models (ALMs) and propose an AU-driven controllable diffusion model.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Audio Language Model for Deepfake Detection Grounded in Acoustic "
+            "Chain-of-Thought",
+            "Deepfake speech detection systems with a multimodal reasoning model.",
+            TopicDecision(False, "missing lipsync relevance keyword"),
+        ),
+        (
             "Wav2Lip Revisited",
             "A diffusion model.",
             TopicDecision(True, "accepted"),
