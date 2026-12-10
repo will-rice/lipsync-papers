@@ -1,14 +1,12 @@
 """Lipsync relevance gate ported from the legacy fetcher.
 
 A paper is accepted when its title or abstract contains no negative keyword
-and at least one lipsync relevance keyword. A keyword matches
-case-insensitively as whole words with an optional plural, spaces and hyphens
-alike, so "talking head" matches "talking-heads"; a trailing `*` marks a stem
-("lip sync*" matches "lip-syncing").
+and at least one lipsync relevance keyword. Keywords match through
+`papers_pipeline.config.term_pattern`: whole words with an optional plural,
+spaces and hyphens alike, and a trailing `*` marks a stem.
 """
 
-import re
-
+from papers_pipeline.config import term_pattern
 from papers_pipeline.models import Paper
 from papers_pipeline.topics import TopicDecision
 
@@ -287,7 +285,8 @@ RELEVANCE_KEYWORDS = (
     "audio-driven avatar",
 )
 
-WORD_SEPARATOR = r"[\s\-\u2010-\u2015]+"
+NEGATIVE_PATTERNS = {keyword: term_pattern(keyword) for keyword in NEGATIVE_KEYWORDS}
+RELEVANCE_PATTERNS = tuple(term_pattern(keyword) for keyword in RELEVANCE_KEYWORDS)
 
 
 def accept_topic(paper: Paper) -> TopicDecision:
@@ -300,31 +299,9 @@ def accept_topic(paper: Paper) -> TopicDecision:
         The accept or reject decision with the reason.
     """
     folded = f"{paper.title} {paper.abstract}".casefold()
-    for keyword in NEGATIVE_KEYWORDS:
-        if contains(folded, keyword):
+    for keyword, pattern in NEGATIVE_PATTERNS.items():
+        if pattern.search(folded):
             return TopicDecision(False, f"matched excluded term: {keyword}")
-    if not any(contains(folded, keyword) for keyword in RELEVANCE_KEYWORDS):
+    if not any(pattern.search(folded) for pattern in RELEVANCE_PATTERNS):
         return TopicDecision(False, "missing lipsync relevance keyword")
     return TopicDecision(True, "accepted")
-
-
-def contains(text: str, keyword: str) -> bool:
-    """Match a keyword as whole words, treating spaces and hyphens alike.
-
-    Args:
-        text: Casefolded title and abstract of a paper.
-        keyword: Lowercase keyword, or a stem ending in `*` that matches any
-            word ending.
-
-    Returns:
-        Whether the keyword, or its plural, occurs.
-    """
-    stem = keyword.removesuffix("*")
-    body = WORD_SEPARATOR.join(
-        re.escape(word) for word in re.split(WORD_SEPARATOR, stem)
-    )
-    if keyword.endswith("*"):
-        return re.search(rf"(?<!\w){body}", text) is not None
-    if stem.endswith("y"):
-        body = f"{body[:-1]}(?:y|ies)"
-    return re.search(rf"(?<!\w){body}(?:es|s)?(?!\w)", text) is not None
