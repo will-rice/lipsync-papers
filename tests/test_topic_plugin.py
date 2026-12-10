@@ -38,6 +38,72 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             "A neural talking face model.",
             TopicDecision(False, "matched excluded term: speech recognition"),
         ),
+        (
+            "AURA: AUdio-dRiven streaming Avatar",
+            "Current audio-driven video diffusion models can synthesize "
+            "realistic talking-head videos.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Lip-Sync Error Detection",
+            "A transformer scores audio-visual offsets.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Talking-Face Generation",
+            "A diffusion model.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Lip Syncing Talking Heads",
+            "A neural renderer.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Lip Sync in Live Theatre",
+            "An organized study of actors and their organs of speech.",
+            TopicDecision(False, "missing ML keyword"),
+        ),
+        (
+            "Lip Sync Watermarks",
+            "Steganography hides an elegant mark in the doppelgangers.",
+            TopicDecision(False, "missing ML keyword"),
+        ),
+        (
+            "Talking Head Editing",
+            "We edit StyleGAN2 latents and compare with FSGANv2 and GANs.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "ScanTalk: 3D Talking Heads from Unregistered Scans",
+            "Our approach relies on the DiffusionNet architecture.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Wav2Lip Revisited",
+            "A diffusion model.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Expressive Portrait Animation",
+            "A video diffusion transformer.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Audio-Driven Avatar Video Generation",
+            "A diffusion model.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Co-Speech Gesture Generation",
+            "A diffusion model.",
+            TopicDecision(False, "missing lipsync relevance keyword"),
+        ),
+        (
+            "Geometry-Aware 3D Head Synthesis",
+            "A GAN for 360 degree heads.",
+            TopicDecision(False, "missing lipsync relevance keyword"),
+        ),
     ],
 )
 def test_configured_topic_plugin_applies_legacy_rules(

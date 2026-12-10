@@ -1,9 +1,14 @@
 """Lipsync relevance gate ported from the legacy fetcher.
 
 A paper is accepted when its title or abstract contains no negative keyword,
-at least one lipsync relevance keyword, and at least one ML keyword. Matching
-is case-insensitive substring matching, as in the legacy fetcher.
+at least one lipsync relevance keyword, and at least one ML keyword. A keyword
+matches case-insensitively as whole words with an optional plural, spaces and
+hyphens alike, so "talking head" matches "talking-heads"; a trailing `*` marks
+a stem ("lip sync*" matches "lip-syncing"). GAN model names such as StyleGAN2
+match through GAN_NAME, which is case-sensitive, so "organized" is not ML.
 """
+
+import re
 
 from papers_pipeline.models import Paper
 from papers_pipeline.topics import TopicDecision
@@ -260,11 +265,8 @@ NEGATIVE_KEYWORDS = (
 )
 
 RELEVANCE_KEYWORDS = (
-    "lip sync",
-    "lipsync",
-    "lip synchronization",
-    "lip-synchronization",
-    "lip-synced",
+    "lip sync*",
+    "lipsync*",
     "lip movement",
     "talking head",
     "talking face",
@@ -280,6 +282,9 @@ RELEVANCE_KEYWORDS = (
     "facial animation",
     "visual speech",
     "real-time digital human",
+    "wav2lip",
+    "portrait animation",
+    "audio-driven avatar",
 )
 
 ML_KEYWORDS = (
@@ -290,13 +295,16 @@ ML_KEYWORDS = (
     "vision-language",
     "computer vision",
     "transformer",
-    "diffusion",
-    "gan",
+    "diffusion*",
     "generative",
     "self-supervised",
     "multimodal",
     "learning-based",
 )
+
+WORD_SEPARATOR = r"[\s\-\u2010-\u2015]+"
+# Uppercase GAN, alone or ending a name (GANs, StyleGAN2, FSGANv2, DaGAN).
+GAN_NAME = re.compile(r"GAN(?:s|v?\d+)?(?![A-Za-z])")
 
 
 def accept_topic(paper: Paper) -> TopicDecision:
@@ -308,12 +316,38 @@ def accept_topic(paper: Paper) -> TopicDecision:
     Returns:
         The accept or reject decision with the reason.
     """
-    text = f"{paper.title} {paper.abstract}".casefold()
+    text = f"{paper.title} {paper.abstract}"
+    folded = text.casefold()
     for keyword in NEGATIVE_KEYWORDS:
-        if keyword in text:
+        if contains(folded, keyword):
             return TopicDecision(False, f"matched excluded term: {keyword}")
-    if not any(keyword in text for keyword in RELEVANCE_KEYWORDS):
+    if not any(contains(folded, keyword) for keyword in RELEVANCE_KEYWORDS):
         return TopicDecision(False, "missing lipsync relevance keyword")
-    if not any(keyword in text for keyword in ML_KEYWORDS):
+    if not (
+        any(contains(folded, keyword) for keyword in ML_KEYWORDS)
+        or GAN_NAME.search(text)
+    ):
         return TopicDecision(False, "missing ML keyword")
     return TopicDecision(True, "accepted")
+
+
+def contains(text: str, keyword: str) -> bool:
+    """Match a keyword as whole words, treating spaces and hyphens alike.
+
+    Args:
+        text: Casefolded title and abstract of a paper.
+        keyword: Lowercase keyword, or a stem ending in `*` that matches any
+            word ending.
+
+    Returns:
+        Whether the keyword, or its plural, occurs.
+    """
+    stem = keyword.removesuffix("*")
+    body = WORD_SEPARATOR.join(
+        re.escape(word) for word in re.split(WORD_SEPARATOR, stem)
+    )
+    if keyword.endswith("*"):
+        return re.search(rf"(?<!\w){body}", text) is not None
+    if stem.endswith("y"):
+        body = f"{body[:-1]}(?:y|ies)"
+    return re.search(rf"(?<!\w){body}(?:es|s)?(?!\w)", text) is not None
