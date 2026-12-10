@@ -69,10 +69,12 @@ topic:
     - "co-speech facial"
     - "lip dynamics"
     - "audiovisual speech"
+    - "reenactment"
+    - "re-enactment"
+    - "portrait animator"
     - "audio-visual speaker extraction"
   include_all: []
   exclude_any:
-    - "speech recognition"
     - "power synchronization"
     - "grid-forming"
     - "electric load"
@@ -325,6 +327,24 @@ topic:
     - "know your customer"
     - "persistent entropy"
     - "face-to-voice"
+    - "talking-head attention"
+    - "uncertainty-aware dynamic fusion"
+    - "disordered speech"
+    - "web-scale speech model"
+    - "ocr-enhanced"
+    - "articulatory inversion"
+    - "interview training"
+    - "human digital twin"
+    - "status indicator"
+    - "visual dialog"
+    - "activity classification"
+    - "modality-agnostic deepfake"
+    - "paper explanation video"
+    - "visual context-aware speech"
+    - "noise label"
+    - "character-aware"
+    - "pose-invariant face recognition"
+    - "gesture video reenactment"
   categories: []
   plugin: null
 fetch:

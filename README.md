@@ -9,16 +9,18 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1025 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1192 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                 | Source |
 | ------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-08T08:47:53+00:00 | arxiv:2612.12748v1 | [Beyond Intelligibility: Minute-Long Lip-to-Speech](https://arxiv.org/abs/2612.12748v1)                                                                                               | arxiv  |
 | 2026-12-07T08:08:11+00:00 | arxiv:2612.10571v1 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](papers/arxiv-2612-10571v1--240ab2ea9b99.md)                                                      | arxiv  |
 | 2026-12-05T08:44:53+00:00 | arxiv:2612.08696v1 | [D-CMEG: Learning Deformable Cross-Modal Emotion Graphs for Talking Head Emotion Editing](papers/arxiv-2612-08696v1--fd30c3101410.md)                                                 | arxiv  |
 | 2026-12-04T14:02:45+00:00 | arxiv:2612.07516v1 | [DYNAMITE: An Audio-Driven Talking Head Dataset with Natural Head Pose and Gaze](https://arxiv.org/abs/2612.07516v1)                                                                  | arxiv  |
 | 2026-12-03T07:54:33+00:00 | arxiv:2612.05183v1 | [Lip Readers Are Good Teachers but Blind Critics: Lip-Reading-Supervised Latent Diffusion for a Photoreal Digital Human](https://arxiv.org/abs/2612.05183v1)                          | arxiv  |
 | 2026-12-02T05:57:41+00:00 | arxiv:2612.03219v1 | [KFCAvatar: Training-Free Keyframe Control for Talking Avatar Generation](https://arxiv.org/abs/2612.03219v1)                                                                         | arxiv  |
 | 2026-11-29T04:43:14+00:00 | arxiv:2611.39332v1 | [Expressively Controllable Talking Face Generation via Identity-Aware AU Conditioning and Neutral-Reference Debiasing](papers/arxiv-2611-39332v1--689699a45fe2.md)                    | arxiv  |
+| 2026-11-25T18:59:46+00:00 | arxiv:2611.34940v1 | [LuxAvatar: Real-Time Relightable Head Avatars via Causal Neural Shading of 3D Intrinsic Proxies](https://arxiv.org/abs/2611.34940v1)                                                 | arxiv  |
 | 2026-11-19T18:17:38+00:00 | arxiv:2611.26540v1 | [AURA: AUdio-dRiven streaming Avatar](https://arxiv.org/abs/2611.26540v1)                                                                                                             | arxiv  |
 | 2026-11-15T20:41:02+00:00 | arxiv:2612.11119v1 | [Practical Acceleration of Personalized Lip-Sync Video Generation: A Single-Subject Systems Case Study](https://arxiv.org/abs/2612.11119v1)                                           | arxiv  |
 | 2026-11-13T19:13:17+00:00 | arxiv:2611.18866v1 | [Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation](papers/arxiv-2611-18866v1--4cf2499f07e8.md)                                                        | arxiv  |
@@ -29,20 +31,18 @@ The 30 most recent of 1025 papers. Every paper is listed in [papers.csv](papers.
 | 2026-11-02T16:29:25+00:00 | arxiv:2611.03393v2 | [TaoMate-FVSR: Audio-Guided Facial Video Restoration](papers/arxiv-2611-03393v2--3505d5012fd6.md)                                                                                     | arxiv  |
 | 2026-10-25T15:36:49+00:00 | arxiv:2611.18667v1 | [Speaking-Clock Mamba: Phoneme-Conditioned State-Space Modeling for Visual Forced Alignment](https://arxiv.org/abs/2611.18667v1)                                                      | arxiv  |
 | 2026-10-22T17:59:54+00:00 | arxiv:2610.31747v1 | [AudioLift: Audio-Driven Single Image to Full-Head Gaussian Avatar via Multi-view Video Generation](https://arxiv.org/abs/2610.31747v1)                                               | arxiv  |
+| 2026-10-22T07:54:40+00:00 | arxiv:2610.30872v1 | [Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization](https://arxiv.org/abs/2610.30872v1)                                          | arxiv  |
 | 2026-10-18T13:30:22+00:00 | arxiv:2610.25259v1 | [VoxDub: A Bilingual Lip-Synchronized Audio-Visual Dataset for Automatic Video Dubbing](https://arxiv.org/abs/2610.25259v1)                                                           | arxiv  |
 | 2026-10-16T14:46:38+00:00 | arxiv:2610.23558v1 | [LiveSync: Iterative Self-Training for Lip-Sync Generation](papers/arxiv-2610-23558v1--d30926fb867e.md)                                                                               | arxiv  |
+| 2026-10-16T08:26:55+00:00 | arxiv:2610.23117v1 | [Advancing Sentence-Level Dysarthric Audio-Visual Speech Recognition via Test-Time Adaptation](https://arxiv.org/abs/2610.23117v1)                                                    | arxiv  |
 | 2026-10-15T18:00:41+00:00 | arxiv:2610.22499v1 | [JAVIS: Joint Audio-Visual Interaction and Streaming for Real-Time Conversational Agents](papers/arxiv-2610-22499v1--bfc23763e1cd.md)                                                 | arxiv  |
 | 2026-10-15T12:30:11+00:00 | arxiv:2610.21773v1 | [CF-AVSS: A Coarse-to-Fine Audio-Visual Speech Separation Framework with Target-Speaker Refinement and Post-Fusion for Real-World AVSE Challenge](https://arxiv.org/abs/2610.21773v1) | arxiv  |
 | 2026-10-13T23:11:39+00:00 | arxiv:2610.19290v1 | [Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation](https://arxiv.org/abs/2610.19290v1)                                                                                         | arxiv  |
+| 2026-10-13T00:54:27+00:00 | arxiv:2610.17532v2 | [CrossPortrait: Cross-Species Portrait Animation via Adversarial Motion Alignment](https://arxiv.org/abs/2610.17532v2)                                                                | arxiv  |
+| 2026-10-10T14:31:03+00:00 | arxiv:2610.14957v1 | [CatPortrait: Taming Video Generative Models for Portrait Animation via In-context Conditioning](https://arxiv.org/abs/2610.14957v1)                                                  | arxiv  |
 | 2026-10-08T23:03:32+00:00 | arxiv:2610.12796v1 | [Efficient Audio-Visual Speech Enhancement via Reinforcement Learning-Based Neural Architecture Search](papers/arxiv-2610-12796v1--06c72696efd3.md)                                   | arxiv  |
 | 2026-10-08T01:30:35+00:00 | arxiv:2610.11070v1 | [No Distillation Needed: Single-Pass Real-Time Talking Heads via Acausal Noise Shaping](papers/arxiv-2610-11070v1--e5a909b02b00.md)                                                   | arxiv  |
 | 2026-10-07T15:36:56+00:00 | arxiv:2610.10264v1 | [CrossEdit: Cross-Modal Training Enables Rich Audio-Visual Editing](papers/arxiv-2610-10264v1--7ca7f27696fc.md)                                                                       | arxiv  |
-| 2026-10-06T23:36:54+00:00 | arxiv:2610.09223v1 | [PVSync: A Unified Lip-Sync Expert for Timing and Articulation](https://arxiv.org/abs/2610.09223v1)                                                                                   | arxiv  |
-| 2026-10-06T14:21:50+00:00 | arxiv:2610.08417v1 | [Ariadne's Thread of LipSync: Unraveling Forgeries via Inconsistency between Lip Motions and Head Poses](https://arxiv.org/abs/2610.08417v1)                                          | arxiv  |
-| 2026-10-05T16:35:12+00:00 | arxiv:2610.06658v1 | [Talk Like You: Imitating How You Speak in Real-Time Talking Head Generation](https://arxiv.org/abs/2610.06658v1)                                                                     | arxiv  |
-| 2026-10-05T11:28:11+00:00 | arxiv:2610.06153v1 | [Talk, Render, Act: Integrating Social Gesture and Digital Face with Synchronized Speech for Conversational Humanoid Robot](papers/arxiv-2610-06153v1--ec339180b365.md)               | arxiv  |
-| 2026-10-05T07:49:18+00:00 | arxiv:2610.05932v1 | [UltraDub: Towards Authentic Dubbing by Unifying Visually-Steered Flow Learning and Trajectory Guidance](papers/arxiv-2610-05932v1--80d868f806b5.md)                                  | arxiv  |
-| 2026-10-02T03:29:56+00:00 | arxiv:2610.02752v1 | [GAANet: Global-guided Asymmetric Attention Network for Audio-Visual Speech Separation](papers/arxiv-2610-02752v1--2624bb6d446a.md)                                                   | arxiv  |
 
 <!-- papers-index:end -->
 
