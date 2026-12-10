@@ -8,6 +8,7 @@ from papers_pipeline.models import Paper
 from papers_pipeline.topics import TopicDecision, build_topic_gate
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
+MISSING_RELEVANCE = TopicDecision(False, "missing included term")
 
 
 @pytest.mark.parametrize(
@@ -26,7 +27,7 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
         (
             "Neural Speech Enhancement",
             "A deep learning model for denoising.",
-            TopicDecision(False, "missing lipsync relevance keyword"),
+            MISSING_RELEVANCE,
         ),
         (
             "Talking Head Generation for Speech Recognition",
@@ -75,7 +76,7 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             "Audio Language Model for Deepfake Detection Grounded in Acoustic "
             "Chain-of-Thought",
             "Deepfake speech detection systems with a multimodal reasoning model.",
-            TopicDecision(False, "missing lipsync relevance keyword"),
+            MISSING_RELEVANCE,
         ),
         (
             "Wav2Lip Revisited",
@@ -95,12 +96,12 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
         (
             "Co-Speech Gesture Generation",
             "A diffusion model.",
-            TopicDecision(False, "missing lipsync relevance keyword"),
+            MISSING_RELEVANCE,
         ),
         (
             "Geometry-Aware 3D Head Synthesis",
             "A GAN for 360 degree heads.",
-            TopicDecision(False, "missing lipsync relevance keyword"),
+            MISSING_RELEVANCE,
         ),
         (
             "MakeItTalk: Speaker-Aware Talking-Head Animation",
@@ -130,11 +131,11 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             "Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex "
             "Dialogue Synthesis",
             "A unified framework for high-quality voice dubbing.",
-            TopicDecision(False, "missing lipsync relevance keyword"),
+            MISSING_RELEVANCE,
         ),
     ],
 )
-def test_configured_topic_plugin_applies_legacy_rules(
+def test_configured_topic_gate_applies_repository_terms(
     paper: Paper, title: str, abstract: str, expected: TopicDecision
 ) -> None:
     config = load_config(CONFIG_PATH, os.environ)
@@ -142,5 +143,5 @@ def test_configured_topic_plugin_applies_legacy_rules(
 
     decision = gate(paper.model_copy(update={"title": title, "abstract": abstract}))
 
-    assert config.topic.plugin == "topic_plugin:accept_topic"
-    assert decision == expected
+    assert decision.accepted == expected.accepted
+    assert decision.reason.startswith(expected.reason)
