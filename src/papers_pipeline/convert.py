@@ -72,8 +72,11 @@ HOST_MIN_INTERVAL_SECONDS = {"www.biorxiv.org": 10.0, "ar5iv.labs.arxiv.org": 1.
 HOST_RATE_LIMIT_ATTEMPTS = {"www.biorxiv.org": 40}
 _LATEXML_ARTICLE = re.compile(r'<article class="ltx_document.*?</article>', re.DOTALL)
 _ARXIV_LUA_FILTER = Path(__file__).with_name("arxiv_html.lua")
-_HTML_IMAGE = re.compile(r"<img\b[^>]*>")
-_HTML_IMAGE_SOURCE = re.compile(r'\ssrc="([^"]*)"')
+# LaTeXML embeds SVG figures as objects, which pandoc drops.
+_HTML_IMAGE = re.compile(
+    r'<(?P<tag>img|object(?=[^>]*\stype="image/svg\+xml"))\b(?P<attributes>[^>]*)>'
+)
+_HTML_IMAGE_SOURCE = re.compile(r'\s(?:src|data)="([^"]*)"')
 # Figures live next to each paper, so they survive changes to their source.
 # Downscaled WebP keeps a corpus of thousands of papers small enough for git.
 FIGURE_MAX_PIXELS = 1024
@@ -551,12 +554,13 @@ async def convert_batch(
     async def localize_html_figures(html: str, page_url: str, figures: Path) -> str:
         """Save each image as a local figure and point the HTML at it.
 
-        Images that cannot be downloaded or decoded are dropped rather than
-        linked remotely; their captions remain.
+        SVG objects are kept as is and become images pandoc reads. Images that
+        cannot be downloaded or decoded are dropped rather than linked
+        remotely; their captions remain.
         """
         local: dict[str, str | None] = {}
-        for tag in _HTML_IMAGE.findall(html):
-            source = _HTML_IMAGE_SOURCE.search(tag)
+        for image in _HTML_IMAGE.finditer(html):
+            source = _HTML_IMAGE_SOURCE.search(image["attributes"])
             if source is None or source.group(1) in local:
                 continue
             target = figures / f"figure-{len(local) + 1}.webp"
@@ -572,6 +576,12 @@ async def convert_batch(
             except PaperError:
                 local[source.group(1)] = None
                 continue
+            if image["tag"] == "object":
+                target = target.with_suffix(".svg")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(payload)
+                local[source.group(1)] = f"{figures.name}/{target.name}"
+                continue
             local[source.group(1)] = (
                 f"{figures.name}/{target.name}"
                 if write_figure(payload, target)
@@ -579,11 +589,14 @@ async def convert_batch(
             )
 
         def replace(match: re.Match[str]) -> str:
-            source = _HTML_IMAGE_SOURCE.search(match.group(0))
+            source = _HTML_IMAGE_SOURCE.search(match["attributes"])
             path = local.get(source.group(1)) if source else None
             if path is None:
                 return ""
-            return _HTML_IMAGE_SOURCE.sub(f' src="{path}"', match.group(0), count=1)
+            attributes = _HTML_IMAGE_SOURCE.sub(
+                f' src="{path}"', match["attributes"], count=1
+            )
+            return f"<img{attributes}>"
 
         return _HTML_IMAGE.sub(replace, html)
 

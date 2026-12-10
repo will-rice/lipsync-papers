@@ -1,6 +1,7 @@
 import base64
 import json
 import re
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from xml.etree import ElementTree
 
@@ -49,6 +50,32 @@ class ArxivAdapter:
         return await self._fetch_page(
             window, cursor, client, config, sweep_updates=True
         )
+
+    async def fetch_ids(
+        self, identifiers: Sequence[str], client: RequestClient
+    ) -> tuple[tuple[SourceRecord, ...], tuple[str, ...]]:
+        """Fetch the latest version of each arXiv ID, whatever its dates.
+
+        Returns the records, and an error for each entry that does not parse and
+        each ID the API did not return.
+        """
+        text = await client.get_text(
+            "https://export.arxiv.org/api/query",
+            {"id_list": ",".join(identifiers), "max_results": str(len(identifiers))},
+            {},
+        )
+        try:
+            root = ElementTree.fromstring(text)
+        except ElementTree.ParseError as error:
+            raise InfrastructureError(f"invalid XML from arxiv: {error}") from error
+        records, errors = collect_records(root.findall("a:entry", ATOM), self._record)
+        returned = {re.sub(r"v\d+$", "", record.source_id) for record in records}
+        missing = tuple(
+            f"arxiv record not found: {identifier}"
+            for identifier in identifiers
+            if re.sub(r"v\d+$", "", identifier) not in returned
+        )
+        return records, (*errors, *missing)
 
     async def _fetch_page(
         self,

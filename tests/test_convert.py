@@ -2000,7 +2000,10 @@ async def test_real_converters_turn_a_pdf_and_arxiv_html_into_markdown(
             from_pdf.input_url: FIXTURES / "text.pdf",
             ARXIV_HTML_URL: FIXTURES / "arxiv_figures.html",
         },
-        downloads={"https://arxiv.org/html/2401.12345/x1.png": png(64, 32)},
+        downloads={
+            "https://arxiv.org/html/2401.12345/x1.png": png(64, 32),
+            "https://arxiv.org/html/2401.12345/x2.svg": b"<svg/>",
+        },
     )
 
     result = await convert_batch(
@@ -2021,6 +2024,7 @@ async def test_real_converters_turn_a_pdf_and_arxiv_html_into_markdown(
     assert (
         f"{expected_figures(tmp_path, from_html).name}/figure-1.webp" in html_markdown
     )
+    assert f"{expected_figures(tmp_path, from_html).name}/figure-3.svg" in html_markdown
 
 
 def png(width: int, height: int) -> bytes:
@@ -2069,6 +2073,37 @@ async def test_arxiv_html_figures_are_stored_next_to_the_paper_as_webp(
     # pandoc reads the local figure; the undownloadable one is dropped.
     assert f'src="{figures.name}/figure-1.webp"'.encode() in runner.inputs[0]
     assert b"missing.png" not in runner.inputs[0]
+
+
+@pytest.mark.asyncio
+async def test_arxiv_html_svg_object_figures_are_stored_next_to_the_paper(
+    tmp_path: Path, state: PipelineState
+) -> None:
+    # LaTeXML embeds SVG figures as <object>, which pandoc drops; every figure
+    # of ar5iv's rendering of arXiv 2603.25750 is one.
+    target = arxiv_paper()
+    svg = b"<svg xmlns='http://www.w3.org/2000/svg'/>"
+    fake_materializer = FakeMaterializer(
+        fixtures={ARXIV_HTML_URL: FIXTURES / "arxiv_figures.html"},
+        downloads={"https://arxiv.org/html/2401.12345/x2.svg": svg},
+    )
+    runner = TrackingRunner(materializer=fake_materializer)
+
+    result = await convert_batch(
+        Batch(papers=(target,), estimated_cost=1),
+        tmp_path,
+        state,
+        CONCURRENCY,
+        runner,
+        fake_materializer,
+        NOW,
+    )
+
+    figures = expected_figures(tmp_path, target)
+    assert result.succeeded[0].paper == target
+    assert (figures / "figure-3.svg").read_bytes() == svg
+    image = f'<img type="image/svg+xml" src="{figures.name}/figure-3.svg"'
+    assert image.encode() in runner.inputs[0]
 
 
 def test_arxiv_lua_filter_writes_equations_as_display_math(tmp_path: Path) -> None:
