@@ -53,7 +53,8 @@ adapters, normalizes and deduplicates them, applies topic gates, reconciles the
 inventory with the corpus, selects deterministic budgeted batches, converts
 inputs, formats changed files, updates the index, and commits each consistent
 stage. Source continuations retain an opaque cursor and its exact UTC fetch
-window across bounded runs under one shared deadline. Conversion failures are
+window, or the time to resume from, across bounded runs under one shared
+deadline. Conversion failures are
 isolated by paper; infrastructure failures stop the run.
 
 The corpus is built to be browsed by people and LLMs. [llms.txt](llms.txt)
@@ -91,6 +92,11 @@ Semantic Scholar reads its API key from `SEMANTIC_SCHOLAR_API_KEY` when
 with `secret_env: null` it runs unauthenticated at a shared, low rate limit.
 Other adapters use `secret_env: null`.
 
+Each arXiv run also sweeps papers updated inside its window, so a paper announced
+late, or one that gains a topic term in a later version, is still found. For
+Hugging Face, `max_pages` counts days, each read whole, because a day's list is
+ranked by live upvotes and a position in it does not survive between runs.
+
 To fill in a source's history, set `backfill_start` (a date) on an arXiv,
 Semantic Scholar, bioRxiv, or Hugging Face adapter; set it to `1991-08-01` for
 the whole of arXiv. After its `lookback_days` window, each nightly run keeps
@@ -121,7 +127,9 @@ The supported `filters` are:
 - `huggingface` and `papers_with_code`: no filter keys
 
 Topic gates support `include_any`, `include_all`, `exclude_any`, and
-`categories`. Set `plugin: topic_plugin:accept_topic` only when these gates
+`categories`. Terms match whole words in the title and abstract, ignoring case,
+with a simple plural on the last word; spaces and hyphens in a term are
+interchangeable. End a term with `*` to match any word ending (`vocaliz*`). Set `plugin: topic_plugin:accept_topic` only when these gates
 cannot express the repository rule; the plugin accepts `Paper` and returns
 `TopicDecision`.
 
@@ -160,9 +168,12 @@ The nightly command derives backlog from `papers.csv` versus files under
 `papers/`. `.papers-state.yml` stores each source's opaque cursor together with
 the exact UTC window start/end and consecutive failure attempts. A capped run
 reuses that window until enumeration completes; only the following run creates
-a fresh lookback window. Legacy cursor-only state is discarded rather than
-being resumed against a different window. Count and cost budgets select
-deterministic batches. Each run first converts every pending paper that pandoc
+a fresh window. It also stores the end of each source's last fully fetched
+window; a fresh window starts at that time or `lookback_days` ago, whichever is
+earlier, so an outage of any length is caught up. Capped, failed, or
+unresumable fetches leave it unchanged. Legacy cursor-only state is discarded
+rather than being resumed against a different window. Count and cost budgets
+select deterministic batches. Each run first converts every pending paper that pandoc
 can handle, setting aside those that need docling, then spends its remaining
 batches on docling; a batch counts toward `max_batches_per_run` only when it
 converted or failed a paper.
@@ -171,6 +182,10 @@ A paper failure does not stop peers. A third consecutive scheduled failure
 creates a colocated `.fixme.txt`; fix the input and remove the marker to retry.
 A converter whose process tree grows past 8 GiB of resident memory is stopped
 and fails that paper, so one oversized document cannot exhaust the runner.
+A converter crash also counts against that paper and keeps successful peers.
+Unless another paper in the batch succeeded with that converter, the crash
+strikes the paper only if the converter then handles a known-good document;
+otherwise the run aborts with no strikes. A missing tool aborts immediately.
 Any failure downloading one paper's input (HTTP errors, DNS, connection
 failures, timeouts, invalid URLs) counts toward that paper's failure history
 without cancelling peers. HTTP 429 is the exception: the paper is deferred
@@ -226,6 +241,9 @@ The workflow also runs after every completed `Nightly papers` workflow,
 including safe partial runs that commit inventory before a later conversion
 failure. It saves every inventory paper and removes every paper that was once
 in `papers.csv` but has since been dropped, found in the file's git history.
+Papers arXiv has withdrawn stay in `papers.csv` but are removed from the
+collection; only papers with a fixme marker are checked, and while arXiv is
+unreachable those papers are neither saved nor removed.
 Both steps are idempotent. Papers added to the collection by hand, which were
 never in the inventory, are left alone.
 
