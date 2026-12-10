@@ -363,6 +363,8 @@ losses. The architecture is illustrated in Figure 2. Towards reducing
 complexity, all attention layers employ efficient attention Shen et al.
 (2021).
 
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-2.svg)
+
 Figure 2: Conditional Motion Diffusion Transformer (cMDT). cMDT takes an
 audio sequence and a 3DMM frame as condition using two different
 encoders, i.e., ID Encoder and Audio Encoder. A transformer diffusion
@@ -687,7 +689,7 @@ Table 3: Quantitative results pertained to the CelebV-HQ dataset
 
 ### 4.4 Qualitative results
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-2.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-3.webp)
 
 Figure 3: Examples of generated samples pertained to the VoxCeleb2
 dataset.
@@ -724,7 +726,7 @@ a coherent mouth (Figure 4, right side). Despite these issues, SadTalker
 obtains lip-sync scores similar to Dimitra++ in the quantitative
 analysis, indicating the limitation of the metric.
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-3.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-4.webp)
 
 Figure 4: Examples of generated samples of the CVHQ dataset.
 
@@ -768,7 +770,7 @@ project pages. We see that Dimitra++ remains competitive with these
 approaches that use very large datasets and very heavy training. Videos
 are available in our html-file.
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-4.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-5.webp)
 
 Figure 5: Comparison with examples of closed source methods.
 
@@ -799,12 +801,12 @@ clean. At the same time during inference and since Dimitra++ only
 extracts a single frame, if the process fails, another identity image
 must be provided.
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-5.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-6.webp)
 
 Figure 6: Failure cases of Dimitra++ related to noisy audio (top) and
 large head pose variation (bottom).
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-6.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-7.webp)
 
 Figure 7: Syncnet values as a function of SNR values.
 
@@ -827,7 +829,7 @@ well. This indicates that facial expression should be generated from
 another condition. We note that our method obtains the information about
 expression from the identity image and audio sequence only.
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-7.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-8.webp)
 
 Figure 8: Examples of generated samples by Styletalk and Dreamtalk using
 different ”style sequences”.
@@ -951,7 +953,7 @@ once) and 3. we concatenate the audio encoding to the pose encoding
 Table 6: Ablation results w.r.t. the VoxCeleb2 dataset related to the
 structure of the CMDT.
 
-![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-8.webp)
+![](arxiv-2511-22488--1eb6ab8bacda.figures/figure-9.webp)
 
 Figure 9: Examples of generated videos associated to the ablation study
 pertained to the VoxCeleb2 dataset.
