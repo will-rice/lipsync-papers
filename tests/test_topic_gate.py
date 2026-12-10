@@ -30,9 +30,19 @@ MISSING_RELEVANCE = TopicDecision(False, "missing included term")
             MISSING_RELEVANCE,
         ),
         (
-            "Talking Head Generation for Speech Recognition",
-            "A neural talking face model.",
-            TopicDecision(False, "matched excluded term: speech recognition"),
+            "Lip Reading Sentences in the Wild",
+            "We train a visual speech recognition model on talking faces.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Streaming Transformer Transducer Based Speech Recognition",
+            "This paper applies talking-head attention to dictation.",
+            TopicDecision(False, "matched excluded term: talking-head attention"),
+        ),
+        (
+            "VOODOO 3D: One-Shot 3D Head Reenactment",
+            "A volumetric disentanglement of source appearance and driver expressions.",
+            TopicDecision(True, "accepted"),
         ),
         (
             "AURA: AUdio-dRiven streaming Avatar",
