@@ -11,7 +11,7 @@ adapters:
     max_pages: 10
     max_results: 2000
     filters:
-      search_query: ti:"lip sync" OR abs:"lip sync" OR ti:"lip synchronization" OR abs:"lip synchronization" OR ti:"wav2lip" OR abs:"wav2lip" OR ti:"talking head" OR abs:"talking head" OR ti:"talking face" OR abs:"talking face" OR ti:"audio-driven face" OR abs:"audio-driven face" OR ti:"speech-driven face" OR abs:"speech-driven face" OR ti:"audio visual speech" OR abs:"audio visual speech" OR ti:"face reenactment" OR abs:"face reenactment" OR ti:"neural dubbing" OR abs:"neural dubbing" OR ti:"portrait animation" OR abs:"portrait animation" OR ti:"audio-driven avatar" OR abs:"audio-driven avatar" OR ti:"co-speech" OR abs:"co-speech" OR ti:"head synthesis" OR abs:"head synthesis"
+      search_query: ti:"lip sync" OR abs:"lip sync" OR ti:"lip synchronization" OR abs:"lip synchronization" OR ti:"wav2lip" OR abs:"wav2lip" OR ti:"talking head" OR abs:"talking head" OR ti:"talking face" OR abs:"talking face" OR ti:"audio-driven face" OR abs:"audio-driven face" OR ti:"speech-driven face" OR abs:"speech-driven face" OR ti:"audio visual speech" OR abs:"audio visual speech" OR ti:"face reenactment" OR abs:"face reenactment" OR ti:"neural dubbing" OR abs:"neural dubbing" OR ti:"portrait animation" OR abs:"portrait animation" OR ti:"audio-driven avatar" OR abs:"audio-driven avatar"
     backfill_start: 1991-08-01
     backfill_days: 365
   - name: huggingface
