@@ -9,19 +9,17 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 957 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                   | Source |
 | ------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | 2026-12-07T08:08:11+00:00 | arxiv:2612.10571v1 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](papers/arxiv-2612-10571v1--240ab2ea9b99.md)                                        | arxiv  |
 | 2026-12-05T08:44:53+00:00 | arxiv:2612.08696v1 | [D-CMEG: Learning Deformable Cross-Modal Emotion Graphs for Talking Head Emotion Editing](papers/arxiv-2612-08696v1--fd30c3101410.md)                                   | arxiv  |
 | 2026-11-29T04:43:14+00:00 | arxiv:2611.39332v1 | [Expressively Controllable Talking Face Generation via Identity-Aware AU Conditioning and Neutral-Reference Debiasing](papers/arxiv-2611-39332v1--689699a45fe2.md)      | arxiv  |
-| 2026-11-21T16:28:08+00:00 | arxiv:2611.28902v1 | [StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation](papers/arxiv-2611-28902v1--200e8e5fc406.md)                    | arxiv  |
 | 2026-11-13T19:13:17+00:00 | arxiv:2611.18866v1 | [Découpage: Directorial Audio-Visual Control for Long Multi-Shot Video Generation](papers/arxiv-2611-18866v1--4cf2499f07e8.md)                                          | arxiv  |
 | 2026-11-09T07:16:57+00:00 | arxiv:2611.11989v1 | [MUTE: Multi-Level Alignment Uncoupling Against Talking-Head Exploitation for Voice Protection](papers/arxiv-2611-11989v1--057de8ad4a74.md)                             | arxiv  |
 | 2026-11-06T07:01:35+00:00 | arxiv:2611.09074v1 | [Emo-LiveSync: Real-Time Universal Lip Synchronization with Explicit Emotion Control](papers/arxiv-2611-09074v1--1bbb9cb7a17c.md)                                       | arxiv  |
 | 2026-11-02T16:29:25+00:00 | arxiv:2611.03393v2 | [TaoMate-FVSR: Audio-Guided Facial Video Restoration](papers/arxiv-2611-03393v2--3505d5012fd6.md)                                                                       | arxiv  |
-| 2026-10-29T04:33:29+00:00 | arxiv:2610.39344v1 | [PicturePerfect: Diffusion-based Same-identity Facial Replacement](papers/arxiv-2610-39344v1--99fe426e5015.md)                                                          | arxiv  |
 | 2026-10-16T14:46:38+00:00 | arxiv:2610.23558v1 | [LiveSync: Iterative Self-Training for Lip-Sync Generation](papers/arxiv-2610-23558v1--d30926fb867e.md)                                                                 | arxiv  |
 | 2026-10-15T18:00:41+00:00 | arxiv:2610.22499v1 | [JAVIS: Joint Audio-Visual Interaction and Streaming for Real-Time Conversational Agents](papers/arxiv-2610-22499v1--bfc23763e1cd.md)                                   | arxiv  |
 | 2026-10-08T23:03:32+00:00 | arxiv:2610.12796v1 | [Efficient Audio-Visual Speech Enhancement via Reinforcement Learning-Based Neural Architecture Search](papers/arxiv-2610-12796v1--06c72696efd3.md)                     | arxiv  |
@@ -35,14 +33,16 @@ The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.
 | 2026-09-25T08:15:11+00:00 | arxiv:2609.30963v1 | [Where and When to Force: Routed Forcing for Streaming Avatars](papers/arxiv-2609-30963v1--b3eb952efdfe.md)                                                             | arxiv  |
 | 2026-09-24T08:43:45+00:00 | arxiv:2609.29238v1 | [Exploring a Single Autoregressive LLM for Unified Target Speech Extraction across Synchronous and Asynchronous Cues](papers/arxiv-2609-29238v1--3456e010c407.md)       | arxiv  |
 | 2026-09-24T08:33:21+00:00 | arxiv:2609.29225v1 | [ComplexSync: High-Fidelity and Real-Time Lip Sync in Complex Scenarios](papers/arxiv-2609-29225v1--006bb3350744.md)                                                    | arxiv  |
-| 2026-09-18T00:00:00+00:00 | arxiv:2609.21392   | [Omni Demand Understanding: A Benchmark for Contextual User-Intent Inference in Multimodal Interaction](papers/arxiv-2609-21392--252d32f2ad38.md)                       | arxiv  |
-| 2026-09-16T00:00:00+00:00 | arxiv:2609.18393   | [MSR: Multiple Subject Reference for Video Generation](papers/arxiv-2609-18393--c2f0a1391c2a.md)                                                                        | arxiv  |
-| 2026-09-12T00:00:00+00:00 | arxiv:2609.13876   | [Co-Speech with You: Training-Free Personalization of Robot Co-Speech Gestures](papers/arxiv-2609-13876--7ac8a8c2eefb.md)                                               | arxiv  |
 | 2026-09-12T00:00:00+00:00 | arxiv:2609.13830   | [DiVA: Enabling Interactive Digital Life Simulation via Video Models](papers/arxiv-2609-13830--eb5a23583a51.md)                                                         | arxiv  |
 | 2026-09-09T00:00:00+00:00 | arxiv:2609.10317   | [Decoupled Self-Forcing Distillation for Streaming Talking Head Generation](papers/arxiv-2609-10317--edd628fa36cc.md)                                                   | arxiv  |
 | 2026-09-08T00:00:00+00:00 | arxiv:2609.08390   | [Noise Adaptive Streaming Audio-Visual Speech Token Enhancement for Robust Full-Duplex Spoken Dialogue Models](papers/arxiv-2609-08390--ed1014b87cd2.md)                | arxiv  |
 | 2026-09-05T00:00:00+00:00 | arxiv:2609.06144   | [TBDub: Production-Oriented Visual Dubbing](papers/arxiv-2609-06144--202ad9124f5d.md)                                                                                   | arxiv  |
-| 2026-09-03T00:00:00+00:00 | arxiv:2609.03992   | [Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex Dialogue Synthesis](papers/arxiv-2609-03992--32f31b5c9a95.md)                                           | arxiv  |
+| 2026-08-31T00:00:00+00:00 | arxiv:2608.30951   | [Audio-Driven Adversarial Defense for 3D Talking Face Generation with totally Visual Fidelity Preservation](papers/arxiv-2608-30951--4f87c4d7f36f.md)                   | arxiv  |
+| 2026-08-24T00:00:00+00:00 | arxiv:2608.23759   | [The ISCSLP 2026 Real-World Audio-Visual Speech Enhancement Challenge](papers/arxiv-2608-23759--2a3bfe04f914.md)                                                        | arxiv  |
+| 2026-08-19T00:00:00+00:00 | arxiv:2608.18832   | [EfficientSync: Real-Time Lip Synchronization via Deformation-Based Reference Texture Mixing](papers/arxiv-2608-18832--544e18b1d243.md)                                 | arxiv  |
+| 2026-08-18T00:00:00+00:00 | arxiv:2608.17707   | [DynaForcing: Overcoming Dynamic Collapse in Self-Forcing Distillation for Streaming Avatar Generation](papers/arxiv-2608-17707--691c73b12974.md)                       | arxiv  |
+| 2026-08-17T00:00:00+00:00 | arxiv:2608.16220   | [SingDance: Compositional Zero-Shot Singing-and-Dancing Video Generation with Role-Aware Audio Conditioning](papers/arxiv-2608-16220--f2aa9381e2a2.md)                  | arxiv  |
+| 2026-08-17T00:00:00+00:00 | arxiv:2608.16143   | [AnyTalk: Speech Animation for Arbitrary Characters Leveraging a Video Generation Model](papers/arxiv-2608-16143--6270d1430749.md)                                      | arxiv  |
 
 <!-- papers-index:end -->
 
