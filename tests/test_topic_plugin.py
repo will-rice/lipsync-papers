@@ -24,11 +24,6 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             TopicDecision(True, "accepted"),
         ),
         (
-            "Lip Sync in Live Theatre",
-            "A study of actors and audiences.",
-            TopicDecision(False, "missing ML keyword"),
-        ),
-        (
             "Neural Speech Enhancement",
             "A deep learning model for denoising.",
             TopicDecision(False, "missing lipsync relevance keyword"),
@@ -58,16 +53,6 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
             "Lip Syncing Talking Heads",
             "A neural renderer.",
             TopicDecision(True, "accepted"),
-        ),
-        (
-            "Lip Sync in Live Theatre",
-            "An organized study of actors and their organs of speech.",
-            TopicDecision(False, "missing ML keyword"),
-        ),
-        (
-            "Lip Sync Watermarks",
-            "Steganography hides an elegant mark in the doppelgangers.",
-            TopicDecision(False, "missing ML keyword"),
         ),
         (
             "Talking Head Editing",
@@ -115,6 +100,36 @@ CONFIG_PATH = Path(__file__).resolve().parents[1] / "papers.yml"
         (
             "Geometry-Aware 3D Head Synthesis",
             "A GAN for 360 degree heads.",
+            TopicDecision(False, "missing lipsync relevance keyword"),
+        ),
+        (
+            "MakeItTalk: Speaker-Aware Talking-Head Animation",
+            "We present a method that generates expressive talking heads from a "
+            "single facial image with audio as the only input.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "PersonaTalk: Bring Attention to Your Persona in Visual Dubbing",
+            "An attention-based two-stage framework, including geometry "
+            "construction and face rendering.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "CineDub: Scaling End-to-End Video Dubbing to Multi-Speaker Dialogues "
+            "with Coherent Sound Effects",
+            "Automatic video dubbing in the wild remains fundamentally limited.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Real-time Neural Radiance Talking Portrait Synthesis via "
+            "Audio-spatial Decomposition",
+            "Dynamic Neural Radiance Fields (NeRF) model talking portraits.",
+            TopicDecision(True, "accepted"),
+        ),
+        (
+            "Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex "
+            "Dialogue Synthesis",
+            "A unified framework for high-quality voice dubbing.",
             TopicDecision(False, "missing lipsync relevance keyword"),
         ),
     ],

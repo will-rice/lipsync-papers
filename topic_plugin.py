@@ -1,11 +1,10 @@
 """Lipsync relevance gate ported from the legacy fetcher.
 
-A paper is accepted when its title or abstract contains no negative keyword,
-at least one lipsync relevance keyword, and at least one ML keyword. A keyword
-matches case-insensitively as whole words with an optional plural, spaces and
-hyphens alike, so "talking head" matches "talking-heads"; a trailing `*` marks
-a stem ("lip sync*" matches "lip-syncing"). GAN model names such as StyleGAN2
-match through GAN_NAME, which is case-sensitive, so "organized" is not ML.
+A paper is accepted when its title or abstract contains no negative keyword
+and at least one lipsync relevance keyword. A keyword matches
+case-insensitively as whole words with an optional plural, spaces and hyphens
+alike, so "talking head" matches "talking-heads"; a trailing `*` marks a stem
+("lip sync*" matches "lip-syncing").
 """
 
 import re
@@ -270,11 +269,13 @@ RELEVANCE_KEYWORDS = (
     "talking head",
     "talking face",
     "talking avatar",
+    "talking portrait",
     "speech-driven face",
     "audio-driven face",
     "audio-driven talking",
     "visual dubbing",
     "neural dubbing",
+    "video dubbing",
     "movie dubbing",
     "face reenactment",
     "facial reenactment",
@@ -286,28 +287,11 @@ RELEVANCE_KEYWORDS = (
     "audio-driven avatar",
 )
 
-ML_KEYWORDS = (
-    "machine learning",
-    "deep learning",
-    "neural",
-    "neural network",
-    "vision-language",
-    "computer vision",
-    "transformer",
-    "diffusion*",
-    "generative",
-    "self-supervised",
-    "multimodal",
-    "learning-based",
-)
-
 WORD_SEPARATOR = r"[\s\-\u2010-\u2015]+"
-# Uppercase GAN, alone or ending a name (GANs, StyleGAN2, FSGANv2, DaGAN).
-GAN_NAME = re.compile(r"GAN(?:s|v?\d+)?(?![A-Za-z])")
 
 
 def accept_topic(paper: Paper) -> TopicDecision:
-    """Accept lipsync ML papers that avoid every negative keyword.
+    """Accept lipsync papers that avoid every negative keyword.
 
     Args:
         paper: Candidate paper from any adapter.
@@ -315,18 +299,12 @@ def accept_topic(paper: Paper) -> TopicDecision:
     Returns:
         The accept or reject decision with the reason.
     """
-    text = f"{paper.title} {paper.abstract}"
-    folded = text.casefold()
+    folded = f"{paper.title} {paper.abstract}".casefold()
     for keyword in NEGATIVE_KEYWORDS:
         if contains(folded, keyword):
             return TopicDecision(False, f"matched excluded term: {keyword}")
     if not any(contains(folded, keyword) for keyword in RELEVANCE_KEYWORDS):
         return TopicDecision(False, "missing lipsync relevance keyword")
-    if not (
-        any(contains(folded, keyword) for keyword in ML_KEYWORDS)
-        or GAN_NAME.search(text)
-    ):
-        return TopicDecision(False, "missing ML keyword")
     return TopicDecision(True, "accepted")
 
 
