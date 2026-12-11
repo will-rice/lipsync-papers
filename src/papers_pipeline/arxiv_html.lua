@@ -2,10 +2,15 @@
 
 -- LaTeXML lays out numbered equations as tables. Pandoc would write them as
 -- pipe tables wrapping a math fence, which GitHub cannot render, so each
--- equation row becomes display math with its number as a \tag.
+-- equation row becomes display math with its number as a \tag. A pipe table
+-- cell holds one line, so display math in any other table becomes inline.
 function Table(table_)
   if not table_.classes:includes("ltx_eqn_table") then
-    return nil
+    return table_:walk({
+      Math = function(math)
+        return pandoc.Math("InlineMath", math.text)
+      end,
+    })
   end
   local equations = {}
   for _, body in ipairs(table_.bodies) do
