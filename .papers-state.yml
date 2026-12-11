@@ -7,3 +7,6 @@ backfill:
     covered_from: '2023-05-04T00:00:00Z'
 continuations: {}
 failures: {}
+fetched_through:
+  arxiv: '2026-12-11T02:30:39.418611Z'
+  huggingface: '2026-12-11T02:30:39.418611Z'
