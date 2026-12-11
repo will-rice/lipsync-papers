@@ -6,7 +6,31 @@ backfill:
     continuation: null
     covered_from: '2023-05-04T00:00:00Z'
 continuations: {}
-failures: {}
+failures:
+  semantic_scholar:0a429a0cd79b2ce508f30550aba98dd8fb2289fa:
+  - error: 'conversion has no body text: semantic_scholar:0a429a0cd79b2ce508f30550aba98dd8fb2289fa'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:39f39c0552dada9cc7cef73426ef4adde6a9a344:
+  - error: 'conversion has no body text: semantic_scholar:39f39c0552dada9cc7cef73426ef4adde6a9a344'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:75327cbf02cd2343bdef4a69b93a2be3889b701f:
+  - error: 'conversion has no body text: semantic_scholar:75327cbf02cd2343bdef4a69b93a2be3889b701f'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:7e1a054065faab0115b3ce00098b395a13617397:
+  - error: 'conversion has no body text: semantic_scholar:7e1a054065faab0115b3ce00098b395a13617397'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4:
+  - error: 'conversion has no body text: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:ccfaf773a4c4d6ac3e3da2c573846488cabfe449:
+  - error: 'conversion has no body text: semantic_scholar:ccfaf773a4c4d6ac3e3da2c573846488cabfe449'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:d3e3159653a29ff817335f8db6da5ef03409a191:
+  - error: 'conversion has no body text: semantic_scholar:d3e3159653a29ff817335f8db6da5ef03409a191'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
+  semantic_scholar:f779cc81439b6ab6ea76bd98e415381c8cd9a489:
+  - error: 'conversion has no body text: semantic_scholar:f779cc81439b6ab6ea76bd98e415381c8cd9a489'
+    occurred_at: '2026-12-11T02:44:26.362117Z'
 fetched_through:
   arxiv: '2026-12-11T02:30:39.418611Z'
   huggingface: '2026-12-11T02:30:39.418611Z'
