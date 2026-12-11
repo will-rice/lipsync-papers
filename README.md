@@ -9,14 +9,17 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1192 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                 | Source |
 | ------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-09T05:12:57+00:00 | arxiv:2612.14354v1 | [DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks](https://arxiv.org/abs/2612.14354v1)                                                        | arxiv  |
 | 2026-12-08T08:47:53+00:00 | arxiv:2612.12748v1 | [Beyond Intelligibility: Minute-Long Lip-to-Speech](https://arxiv.org/abs/2612.12748v1)                                                                                               | arxiv  |
 | 2026-12-07T08:08:11+00:00 | arxiv:2612.10571v1 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](papers/arxiv-2612-10571v1--240ab2ea9b99.md)                                                      | arxiv  |
+| 2026-12-06T00:09:43+00:00 | arxiv:2612.09263v1 | [SoK: The Practical Robustness Frontier: Cost-Aware Vulnerability Analysis for Deepfake Detectors](https://arxiv.org/abs/2612.09263v1)                                                | arxiv  |
 | 2026-12-05T08:44:53+00:00 | arxiv:2612.08696v1 | [D-CMEG: Learning Deformable Cross-Modal Emotion Graphs for Talking Head Emotion Editing](papers/arxiv-2612-08696v1--fd30c3101410.md)                                                 | arxiv  |
 | 2026-12-04T14:02:45+00:00 | arxiv:2612.07516v1 | [DYNAMITE: An Audio-Driven Talking Head Dataset with Natural Head Pose and Gaze](https://arxiv.org/abs/2612.07516v1)                                                                  | arxiv  |
+| 2026-12-03T13:47:40+00:00 | arxiv:2612.05705v1 | [A Measure of Cross-Modal Deviation: Quantifying Adherence to Cross-Modal Patterns in the Comparison of Multimodal Datasets](https://arxiv.org/abs/2612.05705v1)                      | arxiv  |
 | 2026-12-03T07:54:33+00:00 | arxiv:2612.05183v1 | [Lip Readers Are Good Teachers but Blind Critics: Lip-Reading-Supervised Latent Diffusion for a Photoreal Digital Human](https://arxiv.org/abs/2612.05183v1)                          | arxiv  |
 | 2026-12-02T05:57:41+00:00 | arxiv:2612.03219v1 | [KFCAvatar: Training-Free Keyframe Control for Talking Avatar Generation](https://arxiv.org/abs/2612.03219v1)                                                                         | arxiv  |
 | 2026-11-29T04:43:14+00:00 | arxiv:2611.39332v1 | [Expressively Controllable Talking Face Generation via Identity-Aware AU Conditioning and Neutral-Reference Debiasing](papers/arxiv-2611-39332v1--689699a45fe2.md)                    | arxiv  |
@@ -40,9 +43,6 @@ The 30 most recent of 1192 papers. Every paper is listed in [papers.csv](papers.
 | 2026-10-13T23:11:39+00:00 | arxiv:2610.19290v1 | [Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation](https://arxiv.org/abs/2610.19290v1)                                                                                         | arxiv  |
 | 2026-10-13T00:54:27+00:00 | arxiv:2610.17532v2 | [CrossPortrait: Cross-Species Portrait Animation via Adversarial Motion Alignment](https://arxiv.org/abs/2610.17532v2)                                                                | arxiv  |
 | 2026-10-10T14:31:03+00:00 | arxiv:2610.14957v1 | [CatPortrait: Taming Video Generative Models for Portrait Animation via In-context Conditioning](https://arxiv.org/abs/2610.14957v1)                                                  | arxiv  |
-| 2026-10-08T23:03:32+00:00 | arxiv:2610.12796v1 | [Efficient Audio-Visual Speech Enhancement via Reinforcement Learning-Based Neural Architecture Search](papers/arxiv-2610-12796v1--06c72696efd3.md)                                   | arxiv  |
-| 2026-10-08T01:30:35+00:00 | arxiv:2610.11070v1 | [No Distillation Needed: Single-Pass Real-Time Talking Heads via Acausal Noise Shaping](papers/arxiv-2610-11070v1--e5a909b02b00.md)                                                   | arxiv  |
-| 2026-10-07T15:36:56+00:00 | arxiv:2610.10264v1 | [CrossEdit: Cross-Modal Training Enables Rich Audio-Visual Editing](papers/arxiv-2610-10264v1--7ca7f27696fc.md)                                                                       | arxiv  |
 
 <!-- papers-index:end -->
 
