@@ -2130,6 +2130,28 @@ def test_arxiv_lua_filter_writes_equations_as_display_math(tmp_path: Path) -> No
     assert "data:" not in markdown
 
 
+def test_arxiv_lua_filter_writes_table_cell_math_inline() -> None:
+    markdown = subprocess.run(
+        [
+            pypandoc.get_pandoc_path(),
+            str(FIXTURES / "arxiv_table_math.html"),
+            "--from=html",
+            "--to=gfm-raw_html",
+            f"--lua-filter={Path(convert.__file__).with_name('arxiv_html.lua')}",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+
+    # A math fence cannot sit in a one-line pipe table cell: its closing
+    # fence would carry the rest of the row and the text after it would
+    # render as math.
+    assert "| A     | $`2`$ |" in markdown
+    assert "```" not in markdown
+    assert "After the table." in markdown
+
+
 @pytest.mark.parametrize(
     "payload",
     [
