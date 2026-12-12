@@ -1,0 +1,5 @@
+paper: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4
+latest_error: conversion has no body text: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4
+attempt: 2026-12-11T02:44:26.362117+00:00 conversion has no body text: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4
+attempt: 2026-12-11T02:50:54.298215+00:00 conversion has no body text: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4
+attempt: 2026-12-12T02:29:14.035780+00:00 conversion has no body text: semantic_scholar:a9ec5c7585a50a5b9cc4458f6b5506693b658be4
