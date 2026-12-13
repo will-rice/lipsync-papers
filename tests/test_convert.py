@@ -2151,9 +2151,13 @@ def test_arxiv_lua_filter_writes_table_cell_math_inline() -> None:
     # A math fence cannot sit in a one-line pipe table cell: its closing
     # fence would carry the rest of the row and the text after it would
     # render as math.
-    assert "| A     | $`2`$ |" in markdown
+    assert "| A       | $`2`$                            |" in markdown
     assert "```" not in markdown
     assert "After the table." in markdown
+    # Pandoc writes "[TABLE]" for a table whose cells span lines, dropping
+    # its text, so each cell's lines are joined into one.
+    assert "| B large | Okay, let us start. Then answer. |" in markdown
+    assert "[TABLE]" not in markdown
 
 
 @pytest.mark.parametrize(
