@@ -263,7 +263,9 @@ async def test_command_runner_fails_paper_that_exceeds_memory_limit(
     child = (
         "from pathlib import Path; "
         "import os, time; "
-        f"Path({str(pid_file)!r}).write_text(str(os.getpid()), encoding='utf-8'); "
+        # Write then rename, so a reader never finds the file before the pid.
+        f"Path({str(pid_file)!r} + '.tmp').write_text(str(os.getpid()), encoding='utf-8'); "
+        f"os.replace({str(pid_file)!r} + '.tmp', {str(pid_file)!r}); "
         "data = b'x' * (512 * 1024 * 1024); "
         "time.sleep(30)"
     )
@@ -1784,7 +1786,9 @@ def _sleeping_child_script(pid_file: Path, ready_file: Path | None = None) -> st
     return (
         "from pathlib import Path; "
         "import os, sys, time; "
-        f"Path({str(pid_file)!r}).write_text(str(os.getpid()), encoding='utf-8'); "
+        # Write then rename, so a reader never finds the file before the pid.
+        f"Path({str(pid_file)!r} + '.tmp').write_text(str(os.getpid()), encoding='utf-8'); "
+        f"os.replace({str(pid_file)!r} + '.tmp', {str(pid_file)!r}); "
         "print('ready', flush=True); "
         "print('waiting', file=sys.stderr, flush=True); "
         f"{signal_ready}"

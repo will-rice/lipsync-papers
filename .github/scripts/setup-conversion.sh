@@ -15,21 +15,27 @@ uv sync --locked --extra convert "$@"
 # Fetch docling's models now, so a failed download stops the job here instead
 # of failing a paper in the middle of a run. docling hardcodes its RapidOCR
 # download timeout (docling/utils/utils.py:53) and skips files it already has,
-# so a retry resumes after a slow CDN read.
-for ((attempt = 1; ; attempt++)); do
-  download_status=0
-  uv run docling-tools models download layout tableformer rapidocr ||
-    download_status=$?
-  if ((download_status == 0)); then
-    break
-  fi
-  if ((attempt == MODEL_DOWNLOAD_ATTEMPTS)); then
-    echo "Model download failed after $attempt attempts" >&2
-    exit "$download_status"
-  fi
-  echo "Model download attempt $attempt failed; retrying in ${MODEL_DOWNLOAD_RETRY_SECONDS}s" >&2
-  sleep "$MODEL_DOWNLOAD_RETRY_SECONDS"
-done
+# so a retry resumes after a slow CDN read. The calling workflow restores the
+# models from its cache first; on a hit the download is skipped, since
+# huggingface_hub's snapshot_download asks the Hub for the file list even when
+# every file is present.
+# set -u fails the job if a caller does not say whether the cache hit.
+if [[ $DOCLING_MODELS_CACHED != true ]]; then
+  for ((attempt = 1; ; attempt++)); do
+    download_status=0
+    uv run docling-tools models download layout tableformer rapidocr ||
+      download_status=$?
+    if ((download_status == 0)); then
+      break
+    fi
+    if ((attempt == MODEL_DOWNLOAD_ATTEMPTS)); then
+      echo "Model download failed after $attempt attempts" >&2
+      exit "$download_status"
+    fi
+    echo "Model download attempt $attempt failed; retrying in ${MODEL_DOWNLOAD_RETRY_SECONDS}s" >&2
+    sleep "$MODEL_DOWNLOAD_RETRY_SECONDS"
+  done
+fi
 echo "DOCLING_ARTIFACTS_PATH=$HOME/.cache/docling/models" >> "$GITHUB_ENV"
 
 npm install --global prettier@3.6.2
