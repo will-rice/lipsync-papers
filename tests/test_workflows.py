@@ -33,6 +33,7 @@ PINNED_USES_LINE = re.compile(
 )
 # First major release of each action whose action.yml runs on node24.
 NODE24_MAJOR = {
+    "actions/cache": 5,
     "actions/checkout": 5,
     "actions/setup-python": 6,
     "actions/upload-artifact": 6,
@@ -119,16 +120,22 @@ def test_conversion_environment_comes_from_the_lock() -> None:
 
 
 @pytest.mark.parametrize(
-    ("failures", "exit_code", "downloads"),
-    [(0, 0, 1), (3, 0, 4), (99, 7, 4)],
-    ids=["first-try", "recovers", "gives-up"],
+    ("cached", "failures", "exit_code", "downloads"),
+    [
+        ("false", 0, 0, 1),
+        ("false", 3, 0, 4),
+        ("false", 99, 7, 4),
+        ("true", 99, 0, 0),
+    ],
+    ids=["first-try", "recovers", "gives-up", "cache-hit"],
 )
 def test_conversion_setup_retries_the_model_download(
-    tmp_path: Path, failures: int, exit_code: int, downloads: int
+    tmp_path: Path, cached: str, failures: int, exit_code: int, downloads: int
 ) -> None:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     calls = tmp_path / "downloads"
+    calls.touch()
     executables = {
         "uv": (
             'if [ "$2" = docling-tools ]; then\n'
@@ -149,6 +156,7 @@ def test_conversion_setup_retries_the_model_download(
         "HOME": str(tmp_path),
         "GITHUB_ENV": str(tmp_path / "github_env"),
         "GITHUB_PATH": str(tmp_path / "github_path"),
+        "DOCLING_MODELS_CACHED": cached,
     }
 
     result = subprocess.run(
@@ -177,6 +185,18 @@ def test_ci_proves_the_nightly_conversion_environment() -> None:
         f"{setup} --extra dev",
         "uv run pytest -m conversion",
     ]
+    # Both restore docling's models from the cache and tell the script whether
+    # it hit, so a hit makes no request to Hugging Face.
+    for steps in (nightly, conversion):
+        names = [step["name"] for step in steps]
+        restore = steps[names.index("Restore docling models")]
+        setup_step = steps[names.index("Set up the conversion environment")]
+        assert names.index(restore["name"]) < names.index(setup_step["name"])
+        assert restore["uses"].startswith("actions/cache@")
+        assert restore["with"]["path"] == "~/.cache/docling/models"
+        assert setup_step["env"] == {
+            "DOCLING_MODELS_CACHED": "${{ steps.docling-models.outputs.cache-hit }}"
+        }
 
 
 def test_nightly_has_non_overlapping_mutation_concurrency() -> None:

@@ -55,8 +55,19 @@ jobs:
       - name: Install uv
         timeout-minutes: 2
         run: python -m pip install uv==0.11.8
+      # Every run otherwise downloads docling's models from Hugging Face,
+      # whose rate limit fails runs that start together.
+      - name: Restore docling models
+        id: docling-models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: ~/.cache/docling/models
+          key: docling-models-${{ hashFiles('uv.lock', '.github/scripts/setup-conversion.sh') }}
       - name: Set up the conversion environment
         timeout-minutes: 20
+        env:
+          DOCLING_MODELS_CACHED: ${{ steps.docling-models.outputs.cache-hit }}
         run: .github/scripts/setup-conversion.sh --extra dev
       - name: Convert with the real tools
         timeout-minutes: 10
