@@ -29,6 +29,14 @@ class PaperError(PipelineError):
     """One paper failed without invalidating unrelated work."""
 
 
+class TransientError(PaperError):
+    """A request failed in a way a later run may not repeat.
+
+    A network failure or an HTTP 5xx says nothing about whether the resource
+    exists, so it fails the paper for this run rather than dropping a figure.
+    """
+
+
 class RateLimitedError(PaperError):
     """A paper's host refused the request (HTTP 429); retry in a later run.
 

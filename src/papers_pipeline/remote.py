@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Protocol, cast
 from urllib.parse import SplitResult, quote, urljoin, urlsplit
 
-from papers_pipeline.errors import PaperError, RateLimitedError
+from papers_pipeline.errors import PaperError, RateLimitedError, TransientError
 
 MAX_REDIRECTS = 5
 # RFC 3986 reserved characters and "%", so an already encoded URL is unchanged.
@@ -197,7 +197,11 @@ class RemoteDownloader:
             addresses = _literal_or_resolved(host)
             if addresses is None:
                 addresses = await self._resolver.resolve(host, port)
-        except (OSError, ValueError) as error:
+        except OSError as error:
+            raise TransientError(
+                f"conversion input resolution failed: {url}"
+            ) from error
+        except ValueError as error:
             raise PaperError(f"conversion input resolution failed: {url}") from error
 
         validated = _validate_addresses(addresses, url)
@@ -218,7 +222,9 @@ class RemoteDownloader:
                 tls_server_name=host if parts.scheme == "https" else None,
                 timeout=timeout,
             )
-        except (OSError, http.client.HTTPException, UnicodeError) as error:
+        except (OSError, http.client.HTTPException) as error:
+            raise TransientError(f"conversion input network failure: {url}") from error
+        except UnicodeError as error:
             raise PaperError(f"conversion input network failure: {url}") from error
 
 
@@ -284,6 +290,8 @@ def _classify_response(response: HttpResponse, url: str) -> bytes:
     status = response.status_code
     if status == 429:
         raise RateLimitedError(f"conversion input HTTP 429: {url}", url=url)
+    if status >= 500:
+        raise TransientError(f"conversion input HTTP {status}: {url}")
     if status >= 400:
         raise PaperError(f"conversion input HTTP {status}: {url}")
     return response.content

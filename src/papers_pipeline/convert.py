@@ -27,6 +27,7 @@ from papers_pipeline.errors import (
     InfrastructureError,
     PaperError,
     RateLimitedError,
+    TransientError,
 )
 from papers_pipeline.front_matter import with_front_matter, without_front_matter
 from papers_pipeline.models import FailureAttempt, Paper, PipelineState
@@ -554,9 +555,11 @@ async def convert_batch(
     async def localize_html_figures(html: str, page_url: str, figures: Path) -> str:
         """Save each image as a local figure and point the HTML at it.
 
-        SVG objects are kept as is and become images pandoc reads. Images that
-        cannot be downloaded or decoded are dropped rather than linked
-        remotely; their captions remain.
+        SVG objects are kept as is and become images pandoc reads. Images the
+        server refuses or that cannot be decoded are dropped rather than linked
+        remotely; their captions remain. A network failure or HTTP 5xx fails
+        the paper, so a later run retries it instead of storing it without the
+        figure.
         """
         local: dict[str, str | None] = {}
         for image in _HTML_IMAGE.finditer(html):
@@ -571,7 +574,7 @@ async def convert_batch(
                 continue
             try:
                 payload = await materializer.download(figure_url)
-            except RateLimitedError:
+            except (RateLimitedError, TransientError):
                 raise
             except PaperError:
                 local[source.group(1)] = None
