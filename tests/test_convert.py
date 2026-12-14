@@ -93,13 +93,17 @@ class FakeMaterializer:
         fixtures: Mapping[str, Path],
         behaviors: Mapping[str, str] | None = None,
         downloads: Mapping[str, bytes] | None = None,
+        remote: DownloadingMaterializer | None = None,
     ) -> None:
         self.fixtures = dict(fixtures)
         self.behaviors = dict(behaviors or {})
         self.downloads = dict(downloads or {})
+        self.remote = remote
         self.materialized_urls: dict[Path, str] = {}
 
     async def download(self, url: str) -> bytes:
+        if self.remote is not None:
+            return await self.remote.download(url)
         if url not in self.downloads:
             raise PaperError(f"conversion input HTTP 404: {url}")
         return self.downloads[url]
@@ -2431,6 +2435,67 @@ async def test_remote_downloader_maps_malformed_redirect_to_paper_error() -> Non
         await RemoteDownloader(
             resolver=FakeResolver(("93.184.216.34",)), connector=connector
         ).download("https://example.org/start", 1)
+
+
+class _FigureStatusHandler(http.server.BaseHTTPRequestHandler):
+    status: ClassVar[int] = 200
+
+    def do_GET(self) -> None:
+        if self.status != 200:
+            self.send_error(self.status)
+            return
+        payload = png(8, 8)
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, format: str, *args: object) -> None:
+        """Keep request logs out of the test output."""
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("status", "converted"), [(200, True), (404, True), (503, False)]
+)
+async def test_figure_server_errors_fail_the_paper_for_a_later_retry(
+    tmp_path: Path, state: PipelineState, status: int, converted: bool
+) -> None:
+    # A 404 figure will never download, so it is dropped; a 503 may work in a
+    # later run, so the paper fails with a strike instead of losing a figure.
+    _FigureStatusHandler.status = status
+    target = arxiv_paper()
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _FigureStatusHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        fake_materializer = FakeMaterializer(
+            fixtures={ARXIV_HTML_URL: FIXTURES / "arxiv_figures.html"},
+            remote=DownloadingMaterializer(
+                downloader=RemoteDownloader(
+                    resolver=FakeResolver(("93.184.216.34",)),
+                    connector=_LoopbackConnector(server.server_address[1]),
+                ).download
+            ),
+        )
+        result = await convert_batch(
+            Batch(papers=(target,), estimated_cost=1),
+            tmp_path,
+            state,
+            CONCURRENCY,
+            TrackingRunner(materializer=fake_materializer),
+            fake_materializer,
+            NOW,
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+    assert [item.paper for item in result.succeeded] == ([target] if converted else [])
+    assert [item.error for item in result.failed] == (
+        [] if converted else [f"conversion input HTTP 503: {ARXIV_HTML_URL}/x1.png"]
+    )
 
 
 @pytest.mark.asyncio
