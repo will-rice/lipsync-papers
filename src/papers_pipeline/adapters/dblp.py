@@ -10,6 +10,11 @@ from papers_pipeline.errors import InfrastructureError, PaperError
 from papers_pipeline.http import RequestClient
 from papers_pipeline.models import InputFormat, SourceRecord
 
+# CoRR records link their arXiv abstract page as the electronic edition.
+ARXIV_ABSTRACT_URL = re.compile(
+    r"(?i)^https?://(?:www\.)?arxiv\.org/abs/(?P<arxiv_id>[^?#]+?)/?$"
+)
+
 
 class DblpAdapter:
     name = "dblp"
@@ -73,6 +78,13 @@ class DblpAdapter:
         title = _required_text(info.get("title"), field="title", identifier=identifier)
         published = _required_year(info.get("year"), identifier=identifier)
         input_url = _electronic_url(info.get("ee"), identifier=identifier)
+        # An arXiv abstract page is not the paper: name the arXiv ID so the
+        # record joins its arXiv row and converts like an arXiv record.
+        arxiv_edition = ARXIV_ABSTRACT_URL.match(input_url)
+        arxiv_id = arxiv_edition["arxiv_id"] if arxiv_edition else None
+        input_format = "pdf" if arxiv_id else electronic_format(input_url)
+        if arxiv_id:
+            input_url = f"https://arxiv.org/pdf/{arxiv_id}"
         return SourceRecord(
             source=self.name,
             source_id=identifier,
@@ -81,9 +93,10 @@ class DblpAdapter:
             authors=_authors(info.get("authors")),
             published=published,
             url=_scalar_text(info.get("url")) or f"https://dblp.org/rec/{identifier}",
-            input_format=electronic_format(input_url),
+            input_format=input_format,
             input_url=input_url,
             doi=_first_text(info.get("doi")),
+            arxiv_id=arxiv_id,
         )
 
 
