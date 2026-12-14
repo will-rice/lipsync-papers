@@ -562,7 +562,11 @@ In this section, we conduct ablation experiments to investigate the
 impact of our training strategy and Mesh Attention. All ablation
 experiments are conducted on the 3D-RAVDESS dataset.
 
-[TABLE]
+| Modules            | LVE ($`\times 10^{-5}`$mm) | EVE ($`\times 10^{-5}`$mm) |
+| ------------------ | -------------------------- | -------------------------- |
+| w/o self-growing   | 5.3898                     | 1.6794                     |
+| w/o Mesh Attention | 10.7420                    | 1.0965                     |
+| Ours               | 4.8863                     | 0.9509                     |
 
 Table 3: Ablation study for our components. We show the LVE and EVE in
 different cases.
@@ -607,7 +611,15 @@ SpiralConv2D, which only spatially fuses the features and performs worse
 than configuration of the fourth row. Based on the results of the
 quantitative comparison, we adopt the configuration of the fourth row.
 
-[TABLE]
+| Dilation | Kernel Size | Time Duration | LVE ($`\times 10^{-5}`$mm) | EVE ($`\times 10^{-5}`$mm) |
+| -------- | ----------- | ------------- | -------------------------- | -------------------------- |
+| 1        | 5           | 3             | 5.3472                     | 1.1495                     |
+| 1        | 9           | 3             | 5.2177                     | 1.1089                     |
+| 1        | 18          | 3             | 4.7527                     | 1.0244                     |
+| 2        | 18          | 3             | 4.8863                     | 0.9509                     |
+| 4        | 18          | 3             | 5.1323                     | 1.1390                     |
+| 2        | 18          | 1             | 5.3476                     | 1.1715                     |
+| 2        | 18          | 2             | 5.5372                     | 1.2144                     |
 
 Table 4: Ablation study of SpiralConv3D.
 
@@ -1021,7 +1033,13 @@ effectiveness of each algorithm. We calculate the Mean Opinion Score
 (MOS) of all methods and EmoFace obtains the highest MOS, as shown in 5,
 suggesting that our method receives the most positive feedback.
 
-[TABLE]
+| Methods    | full face realism | lip synchronization | eye movement | emotion expression |
+| ---------- | ----------------- | ------------------- | ------------ | ------------------ |
+| FaceFormer | 3.3               | 3.3                 | 3.0          | 3.2                |
+| CodeTalker | 2.6               | 2.4                 | 2.3          | 2.4                |
+| EmoTalk    | 3.5               | 3.2                 | 3.6          | 3.9                |
+| SelfTalk   | 3.7               | 3.6                 | 3.6          | 3.8                |
+| EmoFace    | 4.0               | 3.9                 | 3.9          | 3.9                |
 
 Table 5: User study results.
 
