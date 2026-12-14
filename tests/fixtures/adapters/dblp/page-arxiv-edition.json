@@ -1,0 +1,27 @@
+{
+  "result": {
+    "hits": {
+      "@total": "1",
+      "hit": [
+        {
+          "info": {
+            "key": "journals/corr/abs-1804-07177",
+            "title": "Recognizing Birds from Sound - The 2018 BirdCLEF Baseline System.",
+            "authors": {
+              "author": [
+                {"text": "Stefan Kahl"},
+                {"text": "Thomas Wilhelm-Stein"},
+                {"text": "Holger Klinck"},
+                {"text": "Danny Kowerko"},
+                {"text": "Maximilian Eibl"}
+              ]
+            },
+            "year": "2018",
+            "ee": "http://arxiv.org/abs/1804.07177",
+            "url": "https://dblp.org/rec/journals/corr/abs-1804-07177"
+          }
+        }
+      ]
+    }
+  }
+}

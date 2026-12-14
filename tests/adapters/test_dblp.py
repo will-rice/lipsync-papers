@@ -7,7 +7,8 @@ from papers_pipeline.adapters.dblp import DblpAdapter, electronic_format
 from papers_pipeline.config import AdapterConfig
 from papers_pipeline.errors import InfrastructureError
 from papers_pipeline.http import RequestClient
-from papers_pipeline.normalize import normalize
+from papers_pipeline.models import SourceRecord
+from papers_pipeline.normalize import deduplicate, normalize
 
 from .contract import assert_adapter_contract
 
@@ -149,6 +150,48 @@ async def test_dblp_record_fields_normalize_correctly(
     assert paper.identifier == "doi:10.1000/fixture"
     assert second_record.authors == ("B. Author",)
     assert second_record.input_url == "https://example.test/fixture-2.html"
+
+
+@pytest.mark.asyncio
+async def test_dblp_arxiv_editions_join_their_arxiv_row(
+    dblp_arxiv_edition_client: RequestClient,
+    dblp_config: AdapterConfig,
+) -> None:
+    page = await DblpAdapter().fetch(
+        window=FetchWindow(
+            start=datetime(2018, 4, 15, tzinfo=timezone.utc),
+            end=datetime(2018, 4, 22, tzinfo=timezone.utc),
+        ),
+        cursor=None,
+        client=dblp_arxiv_edition_client,
+        config=dblp_config,
+    )
+    arxiv_row = normalize(
+        SourceRecord(
+            source="arxiv",
+            source_id="1804.07177",
+            arxiv_id="1804.07177",
+            title="Recognizing Birds from Sound - The 2018 BirdCLEF Baseline System",
+            abstract="Reliable identification of bird species in recorded audio.",
+            authors=("Stefan Kahl", "Thomas Wilhelm-Stein"),
+            published=datetime(2018, 4, 19, tzinfo=timezone.utc),
+            url="https://arxiv.org/abs/1804.07177",
+            input_format="pdf",
+            input_url="https://arxiv.org/pdf/1804.07177",
+            categories=("cs.CV",),
+        )
+    )
+
+    (record,) = page.records
+    paper = normalize(record)
+
+    # The abstract page is not the paper, so it must never be the input.
+    assert (paper.identifier, paper.input_format, paper.input_url) == (
+        "arxiv:1804.07177",
+        "pdf",
+        "https://arxiv.org/pdf/1804.07177",
+    )
+    assert deduplicate([paper], inventory=[arxiv_row]) == [arxiv_row]
 
 
 @pytest.mark.asyncio

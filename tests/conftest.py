@@ -712,6 +712,24 @@ def dblp_client(
 
 
 @pytest.fixture
+def dblp_arxiv_edition_client(
+    fixture_transport: FixtureTransport,
+    fetch_config: FetchConfig,
+    dblp_config: AdapterConfig,
+) -> RequestClient:
+    transport = fixture_transport(
+        {
+            _dblp_route(
+                offset=0, page_size=dblp_config.page_size, query="speech recognition"
+            ): {
+                "fixture": "adapters/dblp/page-arxiv-edition.json",
+            }
+        }
+    )
+    return _request_client(config=fetch_config, transport=transport)
+
+
+@pytest.fixture
 def dblp_malformed_client(
     fixture_transport: FixtureTransport,
     fetch_config: FetchConfig,
