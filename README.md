@@ -9,10 +9,11 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1198 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                         | Source |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-11T15:12:56+00:00 | arxiv:2612.18661v1 | [From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars](papers/arxiv-2612-18661v1--12ca69474cc8.md)       | arxiv  |
 | 2026-12-09T05:12:57+00:00 | arxiv:2612.14354v1 | [DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks](papers/arxiv-2612-14354v1--4aefa8e9af7a.md)                                                        | arxiv  |
 | 2026-12-08T08:47:53+00:00 | arxiv:2612.12748v1 | [Beyond Intelligibility: Minute-Long Lip-to-Speech](papers/arxiv-2612-12748v1--3af8b4a421a2.md)                                                                                               | arxiv  |
 | 2026-12-07T08:08:11+00:00 | arxiv:2612.10571v1 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](papers/arxiv-2612-10571v1--240ab2ea9b99.md)                                                              | arxiv  |
@@ -42,7 +43,6 @@ The 30 most recent of 1197 papers. Every paper is listed in [papers.csv](papers.
 | 2026-10-15T12:30:11+00:00 | arxiv:2610.21773v1 | [CF-AVSS: A Coarse-to-Fine Audio-Visual Speech Separation Framework with Target-Speaker Refinement and Post-Fusion for Real-World AVSE Challenge](papers/arxiv-2610-21773v1--461d9a09464d.md) | arxiv  |
 | 2026-10-13T23:11:39+00:00 | arxiv:2610.19290v1 | [Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation](papers/arxiv-2610-19290v1--d8e727a52ffa.md)                                                                                         | arxiv  |
 | 2026-10-13T00:54:27+00:00 | arxiv:2610.17532v2 | [CrossPortrait: Cross-Species Portrait Animation via Adversarial Motion Alignment](papers/arxiv-2610-17532v2--60f8d3f33ed5.md)                                                                | arxiv  |
-| 2026-10-10T14:31:03+00:00 | arxiv:2610.14957v1 | [CatPortrait: Taming Video Generative Models for Portrait Animation via In-context Conditioning](papers/arxiv-2610-14957v1--6a7662392b89.md)                                                  | arxiv  |
 
 <!-- papers-index:end -->
 
