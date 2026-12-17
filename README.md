@@ -9,10 +9,11 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1199 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1200 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                         | Source      |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2026-12-15T15:59:46+00:00 | arxiv:2612.24746v1 | [FAVOR: Robust Audio-Visual 4D Face Reconstruction Under Occlusion](papers/arxiv-2612-24746v1--300d2ff0c838.md)                                                                               | arxiv       |
 | 2026-12-14T00:00:00+00:00 | arxiv:2612.21727   | [Dual Stream Visual Perception for High-Frame-Rate Video Understanding](papers/arxiv-2612-21727--89599ac3e9f2.md)                                                                             | huggingface |
 | 2026-12-11T15:12:56+00:00 | arxiv:2612.18661v1 | [From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars](papers/arxiv-2612-18661v1--12ca69474cc8.md)       | arxiv       |
 | 2026-12-09T05:12:57+00:00 | arxiv:2612.14354v1 | [DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks](papers/arxiv-2612-14354v1--4aefa8e9af7a.md)                                                        | arxiv       |
@@ -42,7 +43,6 @@ The 30 most recent of 1199 papers. Every paper is listed in [papers.csv](papers.
 | 2026-10-16T08:26:55+00:00 | arxiv:2610.23117v1 | [Advancing Sentence-Level Dysarthric Audio-Visual Speech Recognition via Test-Time Adaptation](papers/arxiv-2610-23117v1--e85be4689ae8.md)                                                    | arxiv       |
 | 2026-10-15T18:00:41+00:00 | arxiv:2610.22499v1 | [JAVIS: Joint Audio-Visual Interaction and Streaming for Real-Time Conversational Agents](papers/arxiv-2610-22499v1--bfc23763e1cd.md)                                                         | arxiv       |
 | 2026-10-15T12:30:11+00:00 | arxiv:2610.21773v1 | [CF-AVSS: A Coarse-to-Fine Audio-Visual Speech Separation Framework with Target-Speaker Refinement and Post-Fusion for Real-World AVSE Challenge](papers/arxiv-2610-21773v1--461d9a09464d.md) | arxiv       |
-| 2026-10-13T23:11:39+00:00 | arxiv:2610.19290v1 | [Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation](papers/arxiv-2610-19290v1--d8e727a52ffa.md)                                                                                         | arxiv       |
 
 <!-- papers-index:end -->
 
