@@ -123,7 +123,9 @@ unfinished or papers remain pending, a successful nightly run that made progress
 (its backfill advanced or it converted papers) dispatches the next one right
 away, so history is filled in back to back rather than once a night. A source
 whose API is unavailable is skipped for that run with its progress kept; if
-nothing else progressed, the chain stops and the schedule retries later. dblp and Papers with Code
+nothing else progressed, the chain stops and the schedule retries later. If it
+stays unavailable for a whole lookback period, the run still converts and
+publishes, then fails so the outage is seen. dblp and Papers with Code
 cannot query past date ranges and reject `backfill_start`.
 
 Papers with an arXiv ID convert from arXiv's HTML rendering

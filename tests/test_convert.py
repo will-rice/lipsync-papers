@@ -2114,6 +2114,48 @@ async def test_arxiv_html_svg_object_figures_are_stored_next_to_the_paper(
     assert image.encode() in runner.inputs[0]
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("valid", [True, False], ids=["bitmap", "malformed"])
+async def test_arxiv_svg_wrapping_a_bitmap_is_stored_as_the_bitmap(
+    tmp_path: Path, state: PipelineState, valid: bool
+) -> None:
+    # The markup of arXiv 2503.11118v1's data.svg. Its line-wrapped base64
+    # matched GitHub's secret patterns, which blocked the push of the whole run.
+    target = arxiv_paper()
+    png = io.BytesIO()
+    Image.new("RGB", (40, 30), "red").save(png, "PNG")
+    encoded = base64.encodebytes(png.getvalue()) if valid else b"QUJDR"
+    svg = (
+        b'<svg xmlns="http://www.w3.org/2000/svg" '
+        b'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" '
+        b'width="1002.24pt" height="712.8pt" viewBox="0 0 1002.24 712.8">\n'
+        b'<g transform="matrix(.24,0,0,.23999998,0,0)">\n'
+        b'<image id="image_0" width="4176" height="2970" '
+        b'xlink:href="data:image/png;base64,\n' + encoded + b'"/>\n</g>\n</svg>\n'
+    )
+    fake_materializer = FakeMaterializer(
+        fixtures={ARXIV_HTML_URL: FIXTURES / "arxiv_figures.html"},
+        downloads={"https://arxiv.org/html/2401.12345/x2.svg": svg},
+    )
+    runner = TrackingRunner(materializer=fake_materializer)
+
+    result = await convert_batch(
+        Batch(papers=(target,), estimated_cost=1),
+        tmp_path,
+        state,
+        CONCURRENCY,
+        runner,
+        fake_materializer,
+        NOW,
+    )
+
+    figures = expected_figures(tmp_path, target)
+    assert result.succeeded[0].paper == target
+    assert not list(figures.glob("*.svg"))
+    assert (figures / "figure-3.webp").exists() == valid
+    assert (f"{figures.name}/figure-3.webp".encode() in runner.inputs[0]) == valid
+
+
 def test_arxiv_lua_filter_writes_equations_as_display_math(tmp_path: Path) -> None:
     html = FIXTURES / "arxiv_figures.html"
     markdown = subprocess.run(

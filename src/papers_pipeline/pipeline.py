@@ -479,6 +479,7 @@ def _record_source_results(
             )
     summary.sources = tuple(source_counts)
     summary.events.extend(fetched.events)
+    summary.stalled_sources = fetched.stalled
 
 
 def _file_content(path: Path) -> bytes | None:

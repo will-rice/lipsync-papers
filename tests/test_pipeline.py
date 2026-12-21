@@ -1,5 +1,7 @@
 import dataclasses
+import os
 import subprocess
+import sys
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -841,3 +843,48 @@ def test_nightly_cli_reports_whether_more_work_remains(
 
     assert cli.app(["nightly", "--config", str(paths.config)]) == 0
     assert output.read_text(encoding="utf-8") == f"more_work={expected}\n"
+
+
+def test_nightly_command_fails_when_a_source_stays_unreachable(tmp_path: Path) -> None:
+    paths = make_paths(tmp_path)
+    paths.state.write_text(
+        "continuations:\n"
+        "  arxiv:\n"
+        "    cursor: null\n"
+        "    window_start: '2020-01-01T00:00:00Z'\n"
+        "    window_end: '2020-01-08T00:00:00Z'\n",
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.test",
+            "commit",
+            "-qm",
+            "initial",
+        ],
+        cwd=tmp_path,
+        check=True,
+    )
+    command = (
+        "import sys; from papers_pipeline.cli import app; "
+        "raise SystemExit(app(sys.argv[1:], tool_lookup=lambda tool: tool))"
+    )
+    # Nothing listens on port 1, so every request fails without leaving the host.
+    proxy = {"HTTPS_PROXY": "http://127.0.0.1:1", "NO_PROXY": ""}
+
+    completed = subprocess.run(
+        [sys.executable, "-c", command, "nightly", "--config", str(paths.config)],
+        env={**os.environ, **proxy},
+        capture_output=True,
+        text=True,
+    )
+
+    assert completed.returncode == 1, completed.stderr
+    assert "arxiv: source unavailable this run" in completed.stdout
+    assert "unreachable for over a lookback period: arxiv" in completed.stderr

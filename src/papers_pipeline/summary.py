@@ -27,6 +27,7 @@ class RunSummary:
     timings: dict[str, float] = field(default_factory=dict)
     events: list[str] = field(default_factory=list)
     fixme_paths: list[str] = field(default_factory=list)
+    stalled_sources: tuple[str, ...] = ()
 
     def to_markdown(self) -> str:
         source_rows = "\n".join(
