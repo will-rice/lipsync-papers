@@ -77,6 +77,12 @@ _ARXIV_LUA_FILTER = Path(__file__).with_name("arxiv_html.lua")
 _HTML_IMAGE = re.compile(
     r'<(?P<tag>img|object(?=[^>]*\stype="image/svg\+xml"))\b(?P<attributes>[^>]*)>'
 )
+# An SVG that only wraps one upright bitmap, as pdf2svg writes a rasterized plot.
+_SVG_BITMAP = re.compile(
+    rb"\s*(?:<\?xml[^>]*>\s*)?<svg[^>]*>\s*"
+    rb'<g transform="matrix\([\d.]+,0,0,[\d.]+,0,0\)">\s*'
+    rb'<image [^>]*href="data:image/[a-z]+;base64,([^"]*)"\s*/>\s*</g>\s*</svg>\s*'
+)
 _HTML_IMAGE_SOURCE = re.compile(r'\s(?:src|data)="([^"]*)"')
 # Figures live next to each paper, so they survive changes to their source.
 # Downscaled WebP keeps a corpus of thousands of papers small enough for git.
@@ -555,7 +561,9 @@ async def convert_batch(
     async def localize_html_figures(html: str, page_url: str, figures: Path) -> str:
         """Save each image as a local figure and point the HTML at it.
 
-        SVG objects are kept as is and become images pandoc reads. Images the
+        SVG objects are kept as is and become images pandoc reads, except that
+        one wrapping a single bitmap is stored as that bitmap: its base64 is
+        larger, and GitHub rejects pushes when it resembles a token. Images the
         server refuses or that cannot be decoded are dropped rather than linked
         remotely; their captions remain. A network failure or HTTP 5xx fails
         the paper, so a later run retries it instead of storing it without the
@@ -579,7 +587,14 @@ async def convert_batch(
             except PaperError:
                 local[source.group(1)] = None
                 continue
-            if image["tag"] == "object":
+            bitmap = _SVG_BITMAP.fullmatch(payload)
+            if bitmap is not None:
+                try:
+                    payload = base64.b64decode(bitmap.group(1))
+                except binascii.Error:
+                    local[source.group(1)] = None
+                    continue
+            elif image["tag"] == "object":
                 target = target.with_suffix(".svg")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(payload)

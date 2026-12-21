@@ -478,6 +478,35 @@ async def test_unavailable_source_is_skipped_and_keeps_its_progress() -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("days_since_window_start", "stalled"), [(14, ()), (15, ("arxiv",))]
+)
+async def test_source_unavailable_for_a_whole_lookback_is_stalled(
+    days_since_window_start: int, stalled: tuple[str, ...]
+) -> None:
+    config = pipeline_config(adapter_config("arxiv", lookback_days=7))
+    continuation = SourceContinuation(
+        cursor="resume",
+        window_start=NOW - timedelta(days=days_since_window_start),
+        window_end=NOW - timedelta(days=days_since_window_start - 7),
+    )
+    failing = RecordingAdapter(
+        "arxiv", failure=SourceUnavailableError("request retries exhausted")
+    )
+    factory, _, _ = client_factory(config.fetch)
+
+    result = await fetch_all(
+        config,
+        PipelineState(continuations={"arxiv": continuation}),
+        {"arxiv": failing},
+        factory,
+        NOW,
+    )
+
+    assert result.stalled == stalled
+
+
+@pytest.mark.asyncio
 async def test_later_run_reuses_persisted_window_until_source_completes() -> None:
     config = pipeline_config(adapter_config("arxiv", lookback_days=7, max_pages=1))
     first_adapter = RecordingAdapter(

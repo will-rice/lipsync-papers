@@ -36,6 +36,8 @@ class FetchResult:
     state: PipelineState
     stats: tuple[FetchStats, ...]
     events: tuple[str, ...]
+    # Sources down now and not read to the end for a whole lookback period.
+    stalled: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,7 @@ async def fetch_all(
     records: list[SourceRecord] = []
     stats: list[FetchStats] = []
     events: list[str] = []
+    stalled: list[str] = []
     continuations = dict(state.continuations)
     backfill = dict(state.backfill)
     fetched_through = dict(state.fetched_through)
@@ -172,6 +175,11 @@ async def fetch_all(
             events.append(
                 f"{adapter.name}: source unavailable this run: {forward.unavailable}"
             )
+            # A healthy source's window starts up to one lookback in the past.
+            if window.start < lookback_start - timedelta(
+                days=adapter_config.lookback_days
+            ):
+                stalled.append(adapter.name)
         events.extend(forward.error_events)
 
         if forward.continuation is not None:
@@ -237,6 +245,7 @@ async def fetch_all(
         ),
         stats=tuple(stats),
         events=tuple(events),
+        stalled=tuple(stalled),
     )
 
 

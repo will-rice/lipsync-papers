@@ -125,6 +125,15 @@ def app(
                 "a", encoding="utf-8"
             ) as output:
                 output.write(f"more_work={str(more_work).lower()}\n")
+        # The step summary is visible only on the run's page, so log it too.
+        print(summary.to_markdown())
+        if summary.stalled_sources:
+            print(
+                "error: unreachable for over a lookback period: "
+                f"{', '.join(summary.stalled_sources)}",
+                file=sys.stderr,
+            )
+            return 1
     elif args.command == "format-corpus":
         root = Path.cwd()
         selected = shard_paths(
