@@ -9,10 +9,12 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1201 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1203 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                   | Source      |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2026-12-22T12:19:12+00:00 | arxiv:2612.36901v1 | [AvatarSR: One-Step DiT for Real-Time Real-World Video Super-Resolution of Audio-Driven Talking Heads](papers/arxiv-2612-36901v1--69d622fa8a37.md)                                      | arxiv       |
+| 2026-12-22T08:00:48+00:00 | arxiv:2612.36501v1 | [Does Everyone Smile the Same? Measuring Speaker-Emotion Interactions in Talking Face Generation](papers/arxiv-2612-36501v1--6479eb26792a.md)                                           | arxiv       |
 | 2026-12-18T06:05:37+00:00 | arxiv:2612.30112v1 | [PaperContract: Coordinated Paper-to-Video Generation and Localized Revision via a Persistent State](papers/arxiv-2612-30112v1--56f2f2e16d14.md)                                        | arxiv       |
 | 2026-12-15T15:59:46+00:00 | arxiv:2612.24746v1 | [FAVOR: Robust Audio-Visual 4D Face Reconstruction Under Occlusion](papers/arxiv-2612-24746v1--300d2ff0c838.md)                                                                         | arxiv       |
 | 2026-12-14T00:00:00+00:00 | arxiv:2612.21727   | [Dual Stream Visual Perception for High-Frame-Rate Video Understanding](papers/arxiv-2612-21727--89599ac3e9f2.md)                                                                       | huggingface |
@@ -41,8 +43,6 @@ The 30 most recent of 1201 papers. Every paper is listed in [papers.csv](papers.
 | 2026-10-22T07:54:40+00:00 | arxiv:2610.30872v1 | [Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization](papers/arxiv-2610-30872v1--b87185bf8378.md)                                    | arxiv       |
 | 2026-10-18T13:30:22+00:00 | arxiv:2610.25259v1 | [VoxDub: A Bilingual Lip-Synchronized Audio-Visual Dataset for Automatic Video Dubbing](papers/arxiv-2610-25259v1--6ec77ae43b4a.md)                                                     | arxiv       |
 | 2026-10-16T14:46:38+00:00 | arxiv:2610.23558v1 | [LiveSync: Iterative Self-Training for Lip-Sync Generation](papers/arxiv-2610-23558v1--d30926fb867e.md)                                                                                 | arxiv       |
-| 2026-10-16T08:26:55+00:00 | arxiv:2610.23117v1 | [Advancing Sentence-Level Dysarthric Audio-Visual Speech Recognition via Test-Time Adaptation](papers/arxiv-2610-23117v1--e85be4689ae8.md)                                              | arxiv       |
-| 2026-10-15T18:00:41+00:00 | arxiv:2610.22499v1 | [JAVIS: Joint Audio-Visual Interaction and Streaming for Real-Time Conversational Agents](papers/arxiv-2610-22499v1--bfc23763e1cd.md)                                                   | arxiv       |
 
 <!-- papers-index:end -->
 
