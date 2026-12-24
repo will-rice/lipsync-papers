@@ -94,7 +94,8 @@ rows from the history of `papers.csv`.
 `papers.yml` defines repository identity, enabled adapters, topic gates, fetch
 policy, conversion budgets, and concurrency. Run
 `uv run papers-pipeline validate --config papers.yml` before a manual run.
-Unknown keys, duplicate adapters, and invalid ranges are rejected.
+Unknown keys, duplicate adapters, and invalid ranges are rejected. Template
+updates never change this file.
 
 Adapter `lookback_days` is 1-365, `page_size` is 1-1000, `max_pages` is 1-100,
 and `max_results` is 1-10000; Semantic Scholar's `page_size` is at most 100.
