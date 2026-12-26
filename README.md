@@ -9,10 +9,12 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1204 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1206 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                   | Source      |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2026-12-24T18:44:24+00:00 | arxiv:2612.41409v1 | [DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos](papers/arxiv-2612-41409v1--77c981be8ecf.md)                                                                   | arxiv       |
+| 2026-12-24T08:54:38+00:00 | arxiv:2612.40614v1 | [RoboHEARD: An Audio-Visual Dataset for Multi-Speaker Speech Recognition in Real-World Human-Robot Interaction](papers/arxiv-2612-40614v1--f7f1c74cbe6f.md)                             | arxiv       |
 | 2026-12-22T12:19:12+00:00 | arxiv:2612.36901v1 | [AvatarSR: One-Step DiT for Real-Time Real-World Video Super-Resolution of Audio-Driven Talking Heads](papers/arxiv-2612-36901v1--69d622fa8a37.md)                                      | arxiv       |
 | 2026-12-22T08:00:48+00:00 | arxiv:2612.36501v1 | [Does Everyone Smile the Same? Measuring Speaker-Emotion Interactions in Talking Face Generation](papers/arxiv-2612-36501v1--6479eb26792a.md)                                           | arxiv       |
 | 2026-12-18T06:05:37+00:00 | arxiv:2612.30112v1 | [PaperContract: Coordinated Paper-to-Video Generation and Localized Revision via a Persistent State](papers/arxiv-2612-30112v1--56f2f2e16d14.md)                                        | arxiv       |
@@ -41,8 +43,6 @@ The 30 most recent of 1204 papers. Every paper is listed in [papers.csv](papers.
 | 2026-10-25T15:36:49+00:00 | arxiv:2611.18667v1 | [Speaking-Clock Mamba: Phoneme-Conditioned State-Space Modeling for Visual Forced Alignment](papers/arxiv-2611-18667v1--53bce064e011.md)                                                | arxiv       |
 | 2026-10-22T17:59:54+00:00 | arxiv:2610.31747v1 | [AudioLift: Audio-Driven Single Image to Full-Head Gaussian Avatar via Multi-view Video Generation](papers/arxiv-2610-31747v1--3d9a660d7766.md)                                         | arxiv       |
 | 2026-10-22T07:54:40+00:00 | arxiv:2610.30872v1 | [Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization](papers/arxiv-2610-30872v1--b87185bf8378.md)                                    | arxiv       |
-| 2026-10-18T13:30:22+00:00 | arxiv:2610.25259v1 | [VoxDub: A Bilingual Lip-Synchronized Audio-Visual Dataset for Automatic Video Dubbing](papers/arxiv-2610-25259v1--6ec77ae43b4a.md)                                                     | arxiv       |
-| 2026-10-16T14:46:38+00:00 | arxiv:2610.23558v1 | [LiveSync: Iterative Self-Training for Lip-Sync Generation](papers/arxiv-2610-23558v1--d30926fb867e.md)                                                                                 | arxiv       |
 
 <!-- papers-index:end -->
 
