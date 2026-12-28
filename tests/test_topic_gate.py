@@ -46,8 +46,10 @@ MISSING_RELEVANCE = TopicDecision(False, "missing included term")
         ),
         (
             "AURA: AUdio-dRiven streaming Avatar",
-            "Current audio-driven video diffusion models can synthesize "
-            "realistic talking-head videos.",
+            (
+                "Current audio-driven video diffusion models can synthesize "
+                "realistic talking-head videos."
+            ),
             TopicDecision(True, "accepted"),
         ),
         (
@@ -76,15 +78,21 @@ MISSING_RELEVANCE = TopicDecision(False, "missing included term")
             TopicDecision(True, "accepted"),
         ),
         (
-            "AUHead: Realistic Emotional Talking Head Generation via Action "
-            "Units Control",
-            "We leverage the generation abilities of large audio-language "
-            "models (ALMs) and propose an AU-driven controllable diffusion model.",
+            (
+                "AUHead: Realistic Emotional Talking Head Generation via Action "
+                "Units Control"
+            ),
+            (
+                "We leverage the generation abilities of large audio-language "
+                "models (ALMs) and propose an AU-driven controllable diffusion model."
+            ),
             TopicDecision(True, "accepted"),
         ),
         (
-            "Audio Language Model for Deepfake Detection Grounded in Acoustic "
-            "Chain-of-Thought",
+            (
+                "Audio Language Model for Deepfake Detection Grounded in Acoustic "
+                "Chain-of-Thought"
+            ),
             "Deepfake speech detection systems with a multimodal reasoning model.",
             MISSING_RELEVANCE,
         ),
@@ -115,31 +123,41 @@ MISSING_RELEVANCE = TopicDecision(False, "missing included term")
         ),
         (
             "MakeItTalk: Speaker-Aware Talking-Head Animation",
-            "We present a method that generates expressive talking heads from a "
-            "single facial image with audio as the only input.",
+            (
+                "We present a method that generates expressive talking heads from a "
+                "single facial image with audio as the only input."
+            ),
             TopicDecision(True, "accepted"),
         ),
         (
             "PersonaTalk: Bring Attention to Your Persona in Visual Dubbing",
-            "An attention-based two-stage framework, including geometry "
-            "construction and face rendering.",
+            (
+                "An attention-based two-stage framework, including geometry "
+                "construction and face rendering."
+            ),
             TopicDecision(True, "accepted"),
         ),
         (
-            "CineDub: Scaling End-to-End Video Dubbing to Multi-Speaker Dialogues "
-            "with Coherent Sound Effects",
+            (
+                "CineDub: Scaling End-to-End Video Dubbing to Multi-Speaker Dialogues "
+                "with Coherent Sound Effects"
+            ),
             "Automatic video dubbing in the wild remains fundamentally limited.",
             TopicDecision(True, "accepted"),
         ),
         (
-            "Real-time Neural Radiance Talking Portrait Synthesis via "
-            "Audio-spatial Decomposition",
+            (
+                "Real-time Neural Radiance Talking Portrait Synthesis via "
+                "Audio-spatial Decomposition"
+            ),
             "Dynamic Neural Radiance Fields (NeRF) model talking portraits.",
             TopicDecision(True, "accepted"),
         ),
         (
-            "Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex "
-            "Dialogue Synthesis",
+            (
+                "Alignment-Free Text-Audiobox for Voice Dubbing and Full-Duplex "
+                "Dialogue Synthesis"
+            ),
             "A unified framework for high-quality voice dubbing.",
             MISSING_RELEVANCE,
         ),
