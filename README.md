@@ -162,7 +162,7 @@ PDF concurrency is always exactly 1.
 ```bash
 uv sync --locked --extra dev --extra convert
 mkdir -p "$HOME/.local/bin"
-ln -sf "$(uv run python -c 'import pypandoc; print(pypandoc.get_pandoc_path())')" \
+ln -sf "$(uv run python -c 'from importlib.resources import files; print(files("pypandoc") / "files/pandoc")')" \
   "$HOME/.local/bin/pandoc"
 npm install --global prettier@3.6.2
 uv run papers-pipeline validate --config papers.yml
@@ -285,6 +285,21 @@ with Contents, Pull requests and Workflows read and write access to this
 repository. The job token cannot push workflow-file changes, and pull requests
 it opens do not run CI; the workflow fails while the secret is unset. Resolve any `.rej` file as a failed update;
 never bypass validation or push an update directly to `main`.
+
+To add a package that only this repository needs, such as a topic plugin's
+model, list it under `extra_dependencies` in `.copier-answers.yml`. Then end
+`dependencies` in `pyproject.toml` with what the template renders for it, and
+run `uv lock`:
+
+```toml
+
+  # This repository's own, from extra_dependencies in .copier-answers.yml.
+  "fastembed>=0.9.1,<0.10",
+]
+```
+
+A line added only to `pyproject.toml` conflicts with the next template change
+beside it.
 
 ## Ownership boundary
 

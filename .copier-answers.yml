@@ -1,6 +1,7 @@
-_commit: v0.13.7
+_commit: v0.14.0
 _src_path: https://github.com/will-rice/papers-template.git
 alphaxiv_folder_id: 019f564f-9833-7a27-b1ea-aec52fe9ef9f
+extra_dependencies: []
 project_name: Lipsync Papers
 project_slug: lipsync-papers
 template_version: 0.1.0
