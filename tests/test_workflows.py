@@ -2,9 +2,11 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
+import pypandoc
 import pytest
 import yaml
 
@@ -114,7 +116,6 @@ def test_conversion_environment_comes_from_the_lock() -> None:
     assert "uv run docling-tools models download layout tableformer rapidocr" in script
     assert "DOCLING_ARTIFACTS_PATH=" in script
     assert "prettier@3.6.2" in script
-    assert "pypandoc.get_pandoc_path()" in script
     assert '"$HOME/.local/bin" >> "$GITHUB_PATH"' in script
     assert (SCRIPTS / "setup-conversion.sh").stat().st_mode & stat.S_IXUSR
 
@@ -170,6 +171,35 @@ def test_conversion_setup_retries_the_model_download(
 
     assert result.returncode == exit_code, result.stderr
     assert len(calls.read_text(encoding="utf-8").splitlines()) == downloads
+
+
+def test_setup_links_the_locked_pandoc_whatever_is_on_path(tmp_path: Path) -> None:
+    script = (SCRIPTS / "setup-conversion.sh").read_text(encoding="utf-8")
+    link_commands = script[script.index('mkdir -p "$HOME/.local/bin"') :]
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    for name, body in (
+        ("uv", f'shift 2\nexec "{sys.executable}" "$@"'),
+        ("pandoc", "echo pandoc 99.0"),
+    ):
+        (tools / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tools / name).chmod(0o755)
+    link = tmp_path / ".local" / "bin" / "pandoc"
+
+    # The second run finds the first run's link on PATH.
+    for _ in range(2):
+        subprocess.run(
+            ["bash", "-euc", link_commands],
+            env={
+                "HOME": str(tmp_path),
+                "PATH": f"{link.parent}:{tools}:/usr/bin:/bin",
+                "GITHUB_PATH": str(tmp_path / "github-path"),
+            },
+            check=True,
+        )
+        assert link.resolve(strict=True) == (
+            Path(pypandoc.__file__).parent / "files" / "pandoc"
+        )
 
 
 def test_ci_proves_the_nightly_conversion_environment() -> None:

@@ -41,6 +41,8 @@ echo "DOCLING_ARTIFACTS_PATH=$HOME/.cache/docling/models" >> "$GITHUB_ENV"
 npm install --global prettier@3.6.2
 
 mkdir -p "$HOME/.local/bin"
-ln -sf "$(uv run python -c 'import pypandoc; print(pypandoc.get_pandoc_path())')" \
+# pypandoc.get_pandoc_path() returns a bare "pandoc" when PATH already has one
+# at least as new, which would make this link point to itself.
+ln -sf "$(uv run python -c 'from importlib.resources import files; print(files("pypandoc") / "files/pandoc")')" \
   "$HOME/.local/bin/pandoc"
 echo "$HOME/.local/bin" >> "$GITHUB_PATH"
