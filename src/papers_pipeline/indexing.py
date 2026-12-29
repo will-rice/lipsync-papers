@@ -58,9 +58,11 @@ def write_title_index(root: Path, papers: Sequence[Paper]) -> None:
     overview = [
         "# Title index",
         "",
-        f"{len(papers)} papers by publication year, newest first. Each year lists"
-        " one paper per line: date, title, and a link to its markdown, or to its"
-        " source when it is not converted.",
+        (
+            f"{len(papers)} papers by publication year, newest first. Each year lists"
+            " one paper per line: date, title, and a link to its markdown, or to its"
+            " source when it is not converted."
+        ),
         "",
     ]
     for year, year_papers in by_year.items():
@@ -97,9 +99,11 @@ def _render_index(root: Path, papers: Sequence[Paper]) -> str:
     rows = [
         "# Papers",
         "",
-        f"The {len(recent)} most recent of {len(papers)} papers. Every paper is"
-        " listed in [papers.csv](papers.csv) and converted under"
-        " [papers/](papers/).",
+        (
+            f"The {len(recent)} most recent of {len(papers)} papers. Every paper is"
+            " listed in [papers.csv](papers.csv) and converted under"
+            " [papers/](papers/)."
+        ),
         "",
         "| Published | Identifier | Title | Source |",
         "| --- | --- | --- | --- |",

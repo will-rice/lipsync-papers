@@ -1,7 +1,7 @@
-from collections import defaultdict
-from collections.abc import Iterable
 import re
 import unicodedata
+from collections import defaultdict
+from collections.abc import Iterable
 
 from papers_pipeline.models import Paper, SourceRecord
 

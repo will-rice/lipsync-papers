@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from papers_pipeline.batching import (
-    Batch,
     Backlog,
+    Batch,
     expected_markdown,
     infer_backlog,
     select_batch,
@@ -20,7 +20,7 @@ def paper(identifier: str, *, input_format: InputFormat = "pdf") -> Paper:
         title=f"{identifier} title",
         abstract=f"{identifier} abstract",
         authors=("A. Author",),
-        published=datetime(2024, 1, 2, tzinfo=timezone.utc),
+        published=datetime(2024, 1, 2, tzinfo=UTC),
         url=f"https://example.test/{identifier}",
         source="arxiv",
         input_format=input_format,

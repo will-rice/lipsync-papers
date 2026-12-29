@@ -1,4 +1,29 @@
 repos:
+  - repo: https://github.com/biomejs/pre-commit
+    rev: v2.6.12
+    hooks:
+      - id: biome-format
+        # The pipeline and Copier write these files in their own style (papers,
+        # indexes and the README with its pinned Prettier), fixtures stay as
+        # recorded, and papers.yml belongs to the repository: reformatting it
+        # would fail template updates.
+        exclude: |
+          (?x)^(
+            papers/.*|
+            index/.*|
+            README\.md|
+            papers\.yml|
+            papers\.schema\.json|
+            \.papers-state\.yml|
+            \.copier-answers\.yml|
+            tests/fixtures/.*
+          )$
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: v1.12.10
+    hooks:
+      - id: tombi-format
+        # uv generates this file in its own layout.
+        exclude: ^uv\.lock$
   - repo: local
     hooks:
       - id: ruff-check

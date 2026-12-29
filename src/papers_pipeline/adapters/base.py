@@ -1,6 +1,6 @@
 from collections.abc import Callable, Iterable
 from datetime import datetime
-from typing import Protocol, TypeVar, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -8,8 +8,6 @@ from papers_pipeline.config import AdapterConfig
 from papers_pipeline.errors import PaperError
 from papers_pipeline.http import RequestClient
 from papers_pipeline.models import SourceRecord
-
-RawRecord = TypeVar("RawRecord")
 
 
 class FetchWindow(BaseModel):
@@ -73,7 +71,7 @@ class ForwardAdapter(Adapter, Protocol):
         raise NotImplementedError
 
 
-def collect_records(
+def collect_records[RawRecord](
     items: Iterable[RawRecord],
     parser: Callable[[RawRecord], SourceRecord],
 ) -> tuple[tuple[SourceRecord, ...], tuple[str, ...]]:

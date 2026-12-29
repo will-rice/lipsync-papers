@@ -1,6 +1,6 @@
 import base64
 from collections.abc import Callable
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -40,8 +40,8 @@ async def test_arxiv_continuation_cursor_is_deterministic_and_opaque(
     adapter = ArxivAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_client,
@@ -50,8 +50,8 @@ async def test_arxiv_continuation_cursor_is_deterministic_and_opaque(
 
     page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=arxiv_client,
@@ -74,8 +74,8 @@ async def test_arxiv_leaves_the_page_budget_to_the_fetch_loop(
     adapter = ArxivAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_client,
@@ -84,8 +84,8 @@ async def test_arxiv_leaves_the_page_budget_to_the_fetch_loop(
 
     page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=arxiv_client,
@@ -102,8 +102,8 @@ async def test_arxiv_max_results_sets_capped_without_dropping_cursor(
 ) -> None:
     page = await ArxivAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_client,
@@ -121,8 +121,8 @@ async def test_arxiv_record_fields_normalize_correctly(
 ) -> None:
     page = await ArxivAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_client,
@@ -148,8 +148,8 @@ async def test_arxiv_keeps_valid_records_and_surfaces_malformed_entries(
 ) -> None:
     page = await ArxivAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_malformed_client,
@@ -169,8 +169,8 @@ async def test_arxiv_all_out_of_window_page_preserves_progress_for_continuation(
     adapter = ArxivAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_out_of_window_only_client,
@@ -179,8 +179,8 @@ async def test_arxiv_all_out_of_window_page_preserves_progress_for_continuation(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=arxiv_out_of_window_only_client,
@@ -200,8 +200,8 @@ async def test_arxiv_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await ArxivAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=arxiv_malformed_only_client,
@@ -223,8 +223,8 @@ async def test_arxiv_invalid_atom_page_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid XML"):
         await ArxivAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=arxiv_invalid_xml_client,
@@ -253,8 +253,8 @@ async def test_arxiv_remote_query_is_bound_to_window_and_stable_across_resume(
     )
     adapter = ArxivAdapter()
     window = FetchWindow(
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
 
     first = await adapter.fetch(window, None, client, arxiv_config)
@@ -292,8 +292,8 @@ ARXIV_ENTRY = (
     "<summary>Abstract</summary><author><name>A. Author</name></author></entry>"
 )
 ARXIV_WINDOW = FetchWindow(
-    start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-    end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+    start=datetime(2024, 1, 1, tzinfo=UTC),
+    end=datetime(2024, 1, 8, tzinfo=UTC),
 )
 
 
@@ -381,7 +381,7 @@ async def test_arxiv_empty_page_at_total_results_completes(
     assert page.next_cursor is None
 
 
-LATE_NOW = datetime(2026, 11, 1, tzinfo=timezone.utc)
+LATE_NOW = datetime(2026, 11, 1, tzinfo=UTC)
 LATE_QUERY = 'all:"speech enhancement"'
 
 
@@ -542,7 +542,7 @@ async def test_arxiv_backfill_never_walks_the_update_sort() -> None:
     ]
     assert [r.url.params["sortBy"] for r in history] == ["submittedDate"]
     assert result.state.backfill["arxiv"].covered_from == datetime(
-        2026, 9, 1, tzinfo=timezone.utc
+        2026, 9, 1, tzinfo=UTC
     )
 
 
@@ -557,7 +557,7 @@ async def test_arxiv_new_version_keeps_the_stored_identifier() -> None:
             title="Paper 2609.02376v2",
             abstract="Abstract",
             authors=("A. Author",),
-            published=datetime(2026, 9, 2, 9, 48, 26, tzinfo=timezone.utc),
+            published=datetime(2026, 9, 2, 9, 48, 26, tzinfo=UTC),
             url="https://arxiv.org/abs/2609.02376v1",
             input_format="pdf",
             input_url="https://arxiv.org/pdf/2609.02376v1",

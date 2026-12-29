@@ -1,7 +1,7 @@
 import base64
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
 from papers_pipeline.adapters.base import FetchPage, FetchWindow, collect_records
@@ -184,7 +184,7 @@ def _required_year(value: object, *, identifier: str) -> datetime:
     else:
         raise PaperError(f"dblp record missing year: {identifier}")
     try:
-        return datetime(year, 1, 1, tzinfo=timezone.utc)
+        return datetime(year, 1, 1, tzinfo=UTC)
     except ValueError as error:
         raise PaperError(f"dblp record invalid year: {identifier}") from error
 

@@ -28,6 +28,10 @@ for first_character in "OoYyNn":
 
 WORKFLOWS = Path(".github/workflows")
 CHECKOUT_TIMEOUT_MINUTES = 10
+STALLED_FETCH_ENV = {
+    "GIT_HTTP_LOW_SPEED_LIMIT": "1000",
+    "GIT_HTTP_LOW_SPEED_TIME": "60",
+}
 SCRIPTS = Path(".github/scripts")
 PINNED_ACTION = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
 PINNED_USES_LINE = re.compile(
@@ -81,6 +85,8 @@ def test_actions_are_sha_pinned_and_jobs_and_steps_have_timeouts() -> None:
                 if step.get("uses", "").startswith("actions/checkout@"):
                     assert step["timeout-minutes"] == CHECKOUT_TIMEOUT_MINUTES
                     assert job["timeout-minutes"] > CHECKOUT_TIMEOUT_MINUTES
+                    if step.get("with", {}).get("fetch-depth") == 0:
+                        assert step["env"] == STALLED_FETCH_ENV
         for line in path.read_text(encoding="utf-8").splitlines():
             if "uses:" in line:
                 match = PINNED_USES_LINE.fullmatch(line)
@@ -647,6 +653,7 @@ def test_template_update_validates_release_and_handles_noop_and_conflicts() -> N
     assert (
         text.index("uv lock")
         < text.index("uv sync --locked --extra dev")
+        < text.index("pre-commit install-hooks")
         < text.index("export UV_OFFLINE=1")
         < text.index("pre-commit run --all-files")
     )

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -29,8 +29,8 @@ async def test_dblp_continuation_cursor_is_deterministic_and_opaque(
     adapter = DblpAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -39,8 +39,8 @@ async def test_dblp_continuation_cursor_is_deterministic_and_opaque(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=dblp_client,
@@ -68,8 +68,8 @@ async def test_dblp_leaves_the_page_budget_to_the_fetch_loop(
     adapter = DblpAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -78,8 +78,8 @@ async def test_dblp_leaves_the_page_budget_to_the_fetch_loop(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=dblp_client,
@@ -97,8 +97,8 @@ async def test_dblp_max_results_sets_capped_without_dropping_cursor(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -119,8 +119,8 @@ async def test_dblp_record_fields_normalize_correctly(
 ) -> None:
     first_page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -129,8 +129,8 @@ async def test_dblp_record_fields_normalize_correctly(
 
     second_page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=dblp_client,
@@ -159,8 +159,8 @@ async def test_dblp_arxiv_editions_join_their_arxiv_row(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2018, 4, 15, tzinfo=timezone.utc),
-            end=datetime(2018, 4, 22, tzinfo=timezone.utc),
+            start=datetime(2018, 4, 15, tzinfo=UTC),
+            end=datetime(2018, 4, 22, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_arxiv_edition_client,
@@ -174,7 +174,7 @@ async def test_dblp_arxiv_editions_join_their_arxiv_row(
             title="Recognizing Birds from Sound - The 2018 BirdCLEF Baseline System",
             abstract="Reliable identification of bird species in recorded audio.",
             authors=("Stefan Kahl", "Thomas Wilhelm-Stein"),
-            published=datetime(2018, 4, 19, tzinfo=timezone.utc),
+            published=datetime(2018, 4, 19, tzinfo=UTC),
             url="https://arxiv.org/abs/1804.07177",
             input_format="pdf",
             input_url="https://arxiv.org/pdf/1804.07177",
@@ -201,8 +201,8 @@ async def test_dblp_same_year_record_is_included_for_exact_day_window(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 9, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 9, 7, tzinfo=timezone.utc),
+            start=datetime(2024, 9, 1, tzinfo=UTC),
+            end=datetime(2024, 9, 7, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -221,8 +221,8 @@ async def test_dblp_outside_year_record_is_excluded(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2025, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2025, 1, 7, tzinfo=timezone.utc),
+            start=datetime(2025, 1, 1, tzinfo=UTC),
+            end=datetime(2025, 1, 7, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_client,
@@ -239,8 +239,8 @@ async def test_dblp_keeps_valid_records_and_surfaces_missing_conversion_input(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_malformed_client,
@@ -263,8 +263,8 @@ async def test_dblp_all_out_of_window_page_preserves_progress_for_continuation(
     adapter = DblpAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_out_of_window_only_client,
@@ -273,8 +273,8 @@ async def test_dblp_all_out_of_window_page_preserves_progress_for_continuation(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=dblp_out_of_window_only_client,
@@ -296,8 +296,8 @@ async def test_dblp_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await DblpAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=dblp_malformed_only_client,
@@ -320,8 +320,8 @@ async def test_dblp_invalid_json_page_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid JSON from dblp"):
         await DblpAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=dblp_invalid_json_client,
@@ -337,8 +337,8 @@ async def test_dblp_invalid_payload_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid dblp payload"):
         await DblpAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=dblp_invalid_payload_client,

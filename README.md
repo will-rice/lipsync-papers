@@ -182,7 +182,7 @@ rejects, adds neither, and then exits with status 1. Commit the result; the next
 nightly run converts the new papers.
 
 All tests use checked-in fixtures and run without source APIs or converter
-tools:
+tools. Pre-commit downloads Biome and Tombi on its first run:
 
 ```bash
 UV_OFFLINE=true uv run pytest
@@ -227,6 +227,11 @@ missing tools, and resource exhaustion fail the run explicitly.
 
 Nightly formatting receives only changed paper files and indexes. Complete
 corpus formatting runs only through the manual sharded workflow.
+
+Pre-commit formats the rest of the repository: Python with Ruff, Markdown, JSON
+and YAML with Biome, and TOML with Tombi. Biome skips the files the pipeline or
+Copier writes, this README included, and `papers.yml`, which template updates
+leave alone.
 
 ## Conversion environment
 

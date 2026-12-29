@@ -1,7 +1,7 @@
 import base64
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TypedDict
 
 from papers_pipeline.adapters.base import FetchPage, FetchWindow, collect_records
@@ -9,7 +9,6 @@ from papers_pipeline.config import AdapterConfig
 from papers_pipeline.errors import InfrastructureError, PaperError
 from papers_pipeline.http import RequestClient
 from papers_pipeline.models import SourceRecord
-
 
 # Relevance search pages by offset/limit and filters by publication date, but
 # only its first 1,000 results per query are reachable.
@@ -66,9 +65,11 @@ class SemanticScholarAdapter:
         if state["page"] == 0 and total > _REACHABLE_RESULTS:
             errors = (
                 *errors,
-                f"semantic_scholar window {window.start.date()}..{window.end.date()} "
-                f"matches {total} papers; only the first {_REACHABLE_RESULTS} are "
-                "reachable, so the rest of that day is skipped",
+                (
+                    f"semantic_scholar window {window.start.date()}..{window.end.date()} "
+                    f"matches {total} papers; only the first {_REACHABLE_RESULTS} are "
+                    "reachable, so the rest of that day is skipped"
+                ),
             )
         records = tuple(
             record
@@ -256,13 +257,13 @@ def _required_datetime(value: object, *, field: str, identifier: str) -> datetim
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", cleaned):
             published = datetime.fromisoformat(f"{cleaned}T00:00:00+00:00")
         else:
-            published = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+            published = datetime.fromisoformat(cleaned)
     except ValueError as error:
         raise PaperError(
             f"semantic_scholar record invalid {field}: {identifier}"
         ) from error
     if published.tzinfo is None or published.utcoffset() is None:
-        published = published.replace(tzinfo=timezone.utc)
+        published = published.replace(tzinfo=UTC)
     return published
 
 

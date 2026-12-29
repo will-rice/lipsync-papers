@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -16,7 +16,7 @@ PAPER = Paper(
     title="Neural Speech: A Study",
     abstract="Abstract.",
     authors=("A. Author", "B. Author"),
-    published=datetime(2024, 1, 2, tzinfo=timezone.utc),
+    published=datetime(2024, 1, 2, tzinfo=UTC),
     url="https://arxiv.org/abs/2401.12345",
     source="arxiv",
     input_format="pdf",

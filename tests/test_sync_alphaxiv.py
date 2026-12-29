@@ -1,6 +1,6 @@
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -88,7 +88,7 @@ def write_inventory(path: Path, *arxiv_ids: str) -> None:
                 title="Title",
                 abstract="Abstract",
                 authors=("Author",),
-                published=datetime(2026, 1, 1, tzinfo=timezone.utc),
+                published=datetime(2026, 1, 1, tzinfo=UTC),
                 url="https://example.test/paper",
                 source="arxiv" if arxiv_id else "dblp",
                 input_format="pdf",
@@ -213,7 +213,7 @@ async def test_sync_collection_reports_tool_errors(tmp_path: Path) -> None:
     server, _ = fake_alphaxiv([COLLECTION], save_error="write failed")
 
     async with Client(server) as client:
-        with pytest.raises(ValueError, match="save_papers_to_folder failed: .*write"):
+        with pytest.raises(ValueError, match=r"save_papers_to_folder failed: .*write"):
             await sync_collection(inventory, COLLECTION, client, NOT_BLOCKED)
 
 

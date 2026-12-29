@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from papers_pipeline.adapters.base import Adapter, FetchWindow
 from papers_pipeline.config import AdapterConfig
 from papers_pipeline.http import RequestClient
 
-WINDOW_START = datetime(2024, 1, 1, tzinfo=timezone.utc)
-WINDOW_END = datetime(2024, 1, 8, tzinfo=timezone.utc)
+WINDOW_START = datetime(2024, 1, 1, tzinfo=UTC)
+WINDOW_END = datetime(2024, 1, 8, tzinfo=UTC)
 
 
 async def assert_adapter_contract(

@@ -1,16 +1,16 @@
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import cast
 
 import pytest
 from pydantic import ValidationError
 
+from papers_pipeline.adapters import build_adapters
 from papers_pipeline.adapters.base import (
     FetchPage,
     FetchWindow,
     collect_records,
 )
-from papers_pipeline.adapters import build_adapters
 from papers_pipeline.adapters.semantic_scholar import SemanticScholarAdapter
 from papers_pipeline.config import (
     AdapterConfig,
@@ -37,7 +37,7 @@ def test_collect_records_keeps_paper_errors_and_records() -> None:
         title="Title",
         abstract="Abstract",
         authors=("Author",),
-        published=datetime(2024, 1, 2, tzinfo=timezone.utc),
+        published=datetime(2024, 1, 2, tzinfo=UTC),
         url="https://example.test/paper",
         input_format="pdf",
         input_url="https://example.test/paper.pdf",
@@ -75,39 +75,41 @@ def test_fetch_page_is_immutable() -> None:
         permanent_errors=(),
     )
 
-    with pytest.raises(Exception):
-        setattr(page, "records", ())
+    for name in FetchPage.model_fields:
+        with pytest.raises(ValidationError, match="Instance is frozen"):
+            setattr(page, name, getattr(page, name))
 
 
 def test_fetch_window_is_immutable() -> None:
     window = FetchWindow(
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
 
-    with pytest.raises(Exception):
-        setattr(window, "start", datetime(2024, 1, 2, tzinfo=timezone.utc))
+    for name in FetchWindow.model_fields:
+        with pytest.raises(ValidationError, match="Instance is frozen"):
+            setattr(window, name, getattr(window, name))
 
 
 def test_fetch_window_rejects_naive_datetimes() -> None:
     with pytest.raises(
         ValidationError,
-        match="FetchWindow.start and FetchWindow.end must be timezone-aware",
+        match=r"FetchWindow\.start and FetchWindow\.end must be timezone-aware",
     ):
         FetchWindow(
-            start=datetime(2024, 1, 1),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC).replace(tzinfo=None),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         )
 
 
 def test_fetch_window_rejects_reversed_interval() -> None:
     with pytest.raises(
         ValidationError,
-        match="FetchWindow.start must be before or equal to FetchWindow.end",
+        match=r"FetchWindow\.start must be before or equal to FetchWindow\.end",
     ):
         FetchWindow(
-            start=datetime(2024, 1, 8, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 1, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 8, tzinfo=UTC),
+            end=datetime(2024, 1, 1, tzinfo=UTC),
         )
 
 

@@ -1,6 +1,5 @@
 import httpx
 import pytest
-
 from conftest import FixtureTransport
 
 
@@ -28,11 +27,11 @@ async def test_fixture_transport_returns_recorded_response_and_rejects_unknown_u
 
         with pytest.raises(
             AssertionError,
-            match="unexpected recorded fixture URL: GET https://example.test/other",
+            match=r"unexpected recorded fixture URL: GET https://example\.test/other",
         ):
             await client.get("https://example.test/other")
 
     assert text_response.status_code == 200
     assert text_response.text == "café\n"
     assert bytes_response.status_code == 200
-    assert bytes_response.content == "café\n".encode("utf-8")
+    assert bytes_response.content == "café\n".encode()

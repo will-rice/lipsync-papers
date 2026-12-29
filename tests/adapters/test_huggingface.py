@@ -1,15 +1,14 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 import pytest
+from conftest import FixtureTransport
 
 from papers_pipeline.adapters.base import FetchWindow
 from papers_pipeline.adapters.huggingface import HuggingFaceAdapter
-from papers_pipeline.config import AdapterConfig
+from papers_pipeline.config import AdapterConfig, FetchConfig
 from papers_pipeline.errors import InfrastructureError
 from papers_pipeline.http import Deadline, RequestClient
-from papers_pipeline.config import FetchConfig
-from conftest import FixtureTransport
 from papers_pipeline.normalize import normalize
 
 from .contract import assert_adapter_contract
@@ -29,8 +28,8 @@ async def test_huggingface_reads_a_whole_day_and_cursor_names_the_next_day(
     huggingface_client: RequestClient, huggingface_config: AdapterConfig
 ) -> None:
     window = FetchWindow(
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
     adapter = HuggingFaceAdapter()
 
@@ -55,8 +54,8 @@ async def test_huggingface_max_results_sets_capped_without_dropping_cursor(
 ) -> None:
     page = await HuggingFaceAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=huggingface_client,
@@ -76,8 +75,8 @@ async def test_huggingface_record_fields_normalize_correctly(
 ) -> None:
     page = await HuggingFaceAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=huggingface_client,
@@ -103,8 +102,8 @@ async def test_huggingface_keeps_valid_records_and_surfaces_malformed_entries(
 ) -> None:
     page = await HuggingFaceAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=huggingface_malformed_client,
@@ -125,8 +124,8 @@ async def test_huggingface_keeps_papers_listed_long_after_publication(
     one_per_page = huggingface_config.model_copy(update={"page_size": 1})
     page = await HuggingFaceAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=huggingface_out_of_window_only_client,
@@ -148,8 +147,8 @@ async def test_huggingface_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await HuggingFaceAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=huggingface_malformed_only_client,
@@ -173,8 +172,8 @@ async def test_huggingface_invalid_json_page_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid JSON"):
         await HuggingFaceAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=huggingface_invalid_json_client,
@@ -211,8 +210,8 @@ async def test_huggingface_enumerates_each_utc_date_and_resumes_mid_range(
     )
     adapter = HuggingFaceAdapter()
     window = FetchWindow(
-        start=datetime(2024, 1, 6, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 6, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
 
     # The first day requested is the one before the window ends; the API
@@ -257,8 +256,8 @@ async def test_huggingface_saved_cursor_rereads_its_day(
         transport=transport,
     )
     window = FetchWindow(
-        start=datetime(2024, 11, 8, tzinfo=timezone.utc),
-        end=datetime(2025, 11, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 11, 8, tzinfo=UTC),
+        end=datetime(2025, 11, 8, tzinfo=UTC),
     )
 
     page = await HuggingFaceAdapter().fetch(
@@ -309,8 +308,8 @@ async def test_huggingface_day_reordered_between_runs_loses_no_paper(
         listed_paper("2401.00003"),
     )
     window = FetchWindow(
-        start=datetime(2024, 1, 7, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 7, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
     adapter = HuggingFaceAdapter()
     stopped = await adapter.fetch(
@@ -355,8 +354,8 @@ async def test_huggingface_day_over_the_budget_is_reported_and_passed(
         fetch_config,
     )
     window = FetchWindow(
-        start=datetime(2024, 1, 6, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 6, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
     adapter = HuggingFaceAdapter()
     budget = huggingface_config.model_copy(update={"max_results": 2})
@@ -369,8 +368,10 @@ async def test_huggingface_day_over_the_budget_is_reported_and_passed(
     assert stopped.permanent_errors == ()
     assert retried.capped is False
     assert retried.permanent_errors == (
-        "huggingface day 2024-01-07 reached the budget of 2 papers; "
-        "any papers past it were not fetched",
+        (
+            "huggingface day 2024-01-07 reached the budget of 2 papers; "
+            "any papers past it were not fetched"
+        ),
     )
     assert tuple(record.source_id for record in older_day.records) == ("2401.00006",)
     assert older_day.next_cursor is None

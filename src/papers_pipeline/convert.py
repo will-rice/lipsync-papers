@@ -8,10 +8,10 @@ import re
 import shutil
 import signal
 import subprocess
-from io import BytesIO
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 from typing import Protocol
 from urllib.parse import urljoin, urlsplit
@@ -160,7 +160,7 @@ class CommandRunner:
                 _wait_within_memory(process, self.memory_limit_bytes),
                 timeout=timeout,
             )
-        except asyncio.TimeoutError:
+        except TimeoutError:
             stdout, stderr = await _terminate_process(
                 process,
                 stdout_task=stdout_task,
@@ -293,7 +293,7 @@ async def _terminate_process(
         _signal_group(process, signal.SIGTERM)
         try:
             await asyncio.wait_for(process.wait(), timeout=_PROCESS_SHUTDOWN_TIMEOUT)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             pass
 
     # The leader may be gone while descendants still hold the output pipes.
@@ -553,7 +553,10 @@ async def convert_batch(
             localize_inline_figures(
                 staged_output, staged_output.with_suffix(".figures")
             )
-            if not has_real_body(staged_output.read_text(encoding="utf-8")):
+            markdown = await asyncio.to_thread(
+                staged_output.read_text, encoding="utf-8"
+            )
+            if not has_real_body(markdown):
                 continue
             return True
         return False

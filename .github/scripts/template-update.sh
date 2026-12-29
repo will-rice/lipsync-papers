@@ -126,6 +126,7 @@ git diff --check
 uv lock
 # Provision dev tools online; validation below must not touch the network.
 uv sync --locked --extra dev
+uv run pre-commit install-hooks
 export UV_OFFLINE=1
 uv run papers-pipeline validate --config papers.yml --config-only
 uv run pre-commit run --all-files

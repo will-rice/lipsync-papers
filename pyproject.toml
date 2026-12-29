@@ -3,49 +3,48 @@ name = "lipsync-papers"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "httpx>=0.28,<0.29",
-  "httpx2>=2.5,<3",
-  "mcp>=2.2,<3",
-  "Pillow>=11.3,<12",
-  "psutil>=7.2,<8",
-  "pydantic>=2.11,<3",
+  "Pillow>=13,<14",
   "PyYAML>=6.0,<7",
+  "httpx>=0.29,<0.30",
+  "httpx2>=2.18,<3",
+  "mcp>=2.4,<3",
+  "psutil>=7.2,<8",
+  "pydantic>=2.14,<3",
 ]
-
-[project.optional-dependencies]
-dev = [
-  "pre-commit>=4.3,<5",
-  "pypandoc-binary==1.15",
-  "pytest>=8.4,<9",
-  "pytest-asyncio>=1.1,<2",
-  "ruff>=0.12,<0.13",
-  "ty>=0.0.84,<0.1",
-  "types-PyYAML>=6.0.12,<7",
-]
-# What the nightly converts papers with. Locked like everything else, so a new
-# upstream release cannot change what a run installs.
-convert = [
-  "docling==2.135.0",
-  "pypandoc-binary==1.15",
-  # docling 2.135.0 imports a name that rapidocr 3.10.0 removed.
-  "rapidocr>=3.9.1,<3.10",
-  "torch>=2.14.1",
-  "torchvision>=0.29.1",
-]
-
-# docling needs torch; the nightly runner has no GPU, and the default wheels
-# bring gigabytes of CUDA libraries.
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
-torchvision = { index = "pytorch-cpu" }
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
 
 [project.scripts]
 papers-pipeline = "papers_pipeline.cli:app"
+
+[project.optional-dependencies]
+# What the nightly converts papers with. Locked like everything else, so a new
+# upstream release cannot change what a run installs.
+convert = [
+  "docling==2.159.2",
+  "pypandoc-binary==1.17",
+  # torch 2.16.0 refuses the legacy-format OCR models that rapidocr 3.10.1 loads,
+  # so scanned papers fail: https://github.com/RapidAI/RapidOCR/issues/808
+  "torch>=2.15,<2.16",
+  "torchvision>=0.29.2",
+]
+dev = [
+  "pre-commit>=4.7,<5",
+  "pypandoc-binary==1.17",
+  "pytest>=9.2,<10",
+  "pytest-asyncio>=1.5,<2",
+  "ruff>=0.17,<0.18",
+  "ty>=1.5,<2",
+  "types-PyYAML>=6.0.12,<7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/papers_pipeline"]
+# Editable installs also expose the repository root so the topic plugin
+# (topic_plugin:accept_topic) imports when papers-pipeline runs.
+dev-mode-dirs = ["src", "."]
 
 [tool.pytest.ini_options]
 # conversion tests run the real converters and need the convert extra; CI's
@@ -59,12 +58,25 @@ asyncio_mode = "auto"
 line-length = 88
 target-version = "py312"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/papers_pipeline"]
-# Editable installs also expose the repository root so the topic plugin
-# (topic_plugin:accept_topic) imports when papers-pipeline runs.
-dev-mode-dirs = ["src", "."]
+[tool.ruff.lint]
+extend-select = ["ASYNC", "B", "BLE", "DTZ", "LOG", "PGH", "PLE", "PLW", "RUF"]
+ignore = [
+  # Callers pass each command and download its own limit as `timeout`.
+  "ASYNC109",
+]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[tool.ruff.lint.per-file-ignores]
+# Tests poll for files and processes that a child process changes, which no
+# asyncio.Event can signal, and their small blocking file calls are harmless.
+"tests/**" = ["ASYNC110", "ASYNC240"]
+
+# docling needs torch; the nightly runner has no GPU, and the default wheels
+# bring gigabytes of CUDA libraries.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
