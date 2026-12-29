@@ -1,7 +1,7 @@
 import base64
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TypedDict
 
 from papers_pipeline.adapters.base import FetchPage, FetchWindow, collect_records
@@ -351,7 +351,7 @@ def _date_from_parts(parts: list[object] | None) -> datetime | None:
     if year is None or month is None or day is None:
         return None
     try:
-        return datetime(year, month, day, tzinfo=timezone.utc)
+        return datetime(year, month, day, tzinfo=UTC)
     except ValueError:
         return None
 

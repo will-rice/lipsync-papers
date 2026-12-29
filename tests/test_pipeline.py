@@ -3,15 +3,16 @@ import os
 import subprocess
 import sys
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 import yaml
 
-import papers_pipeline.cli as cli
+from papers_pipeline import cli
 from papers_pipeline.adapters.base import FetchPage
+from papers_pipeline.config import FetchConfig
 from papers_pipeline.convert import (
     CommandRunner,
     InputMaterializer,
@@ -23,7 +24,6 @@ from papers_pipeline.errors import (
     RateLimitedError,
 )
 from papers_pipeline.git import GitRepository
-from papers_pipeline.config import FetchConfig
 from papers_pipeline.http import RequestClient
 from papers_pipeline.inventory import read_inventory
 from papers_pipeline.models import SourceRecord
@@ -31,7 +31,7 @@ from papers_pipeline.pipeline import Dependencies, PipelinePaths, run_nightly
 from papers_pipeline.state import load_state
 from papers_pipeline.summary import RunSummary
 
-NOW = datetime(2026, 9, 23, 12, tzinfo=timezone.utc)
+NOW = datetime(2026, 9, 23, 12, tzinfo=UTC)
 INITIAL_README = (
     b"# Test Papers\n\n"
     b"<!-- papers-index:start -->\n"
@@ -883,6 +883,7 @@ def test_nightly_command_fails_when_a_source_stays_unreachable(tmp_path: Path) -
         env={**os.environ, **proxy},
         capture_output=True,
         text=True,
+        check=False,
     )
 
     assert completed.returncode == 1, completed.stderr

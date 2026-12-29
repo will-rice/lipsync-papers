@@ -24,6 +24,11 @@ jobs:
       - name: Check out default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 10
+        # A stalled fetch never fails, so checkout's own retries never start.
+        # Git aborts it after a minute below 1000 bytes per second.
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+          GIT_HTTP_LOW_SPEED_TIME: "60"
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -39,7 +44,7 @@ jobs:
           python-version: "3.12"
       - name: Install update tools
         timeout-minutes: 2
-        run: python -m pip install uv==0.11.8 copier==9.10.2
+        run: python -m pip install uv==0.11.8 copier==9.19.3
       - name: Resolve latest template release
         id: release
         timeout-minutes: 1
@@ -94,6 +99,11 @@ jobs:
       - name: Check out validated base
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 10
+        # A stalled fetch never fails, so checkout's own retries never start.
+        # Git aborts it after a minute below 1000 bytes per second.
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+          GIT_HTTP_LOW_SPEED_TIME: "60"
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -125,6 +135,7 @@ jobs:
             .pre-commit-config.yaml
             .copier-answers.yml
             README.md
+            biome.json
             papers.schema.json
             papers.yml
             pyproject.toml

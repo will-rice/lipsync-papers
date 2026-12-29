@@ -2,13 +2,13 @@
 
 import argparse
 import asyncio
-from datetime import datetime, timezone
 import os
-from pathlib import Path
 import shutil
 import sys
 import time
-from typing import Sequence
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from pathlib import Path
 
 from papers_pipeline.adapters import build_adapters
 from papers_pipeline.adapters.arxiv import ArxivAdapter
@@ -21,10 +21,10 @@ from papers_pipeline.convert import (
 from papers_pipeline.errors import ConfigError, InfrastructureError, PipelineError
 from papers_pipeline.formatting import format_changed, shard_paths
 from papers_pipeline.front_matter import write_front_matter
-from papers_pipeline.indexing import title_index_paths, write_index, write_title_index
-from papers_pipeline.inventory import read_inventory, write_inventory
 from papers_pipeline.git import GitRepository
 from papers_pipeline.http import Deadline, RequestClient
+from papers_pipeline.indexing import title_index_paths, write_index, write_title_index
+from papers_pipeline.inventory import read_inventory, write_inventory
 from papers_pipeline.normalize import deduplicate, normalize
 from papers_pipeline.pipeline import (
     Dependencies,
@@ -33,8 +33,8 @@ from papers_pipeline.pipeline import (
     remove_papers,
     run_nightly,
 )
-from papers_pipeline.state import load_state
 from papers_pipeline.preflight import ToolLookup, validate_required_tools
+from papers_pipeline.state import load_state
 from papers_pipeline.topics import build_topic_gate
 
 
@@ -97,7 +97,7 @@ def app(
             materializer=DownloadingMaterializer(),
             runner=CommandRunner(),
             git=GitRepository(root),
-            now=lambda: datetime.now(timezone.utc),
+            now=lambda: datetime.now(UTC),
             monotonic=time.monotonic,
             tool_lookup=tool_lookup,
             publish=GitRepository(root).publish if args.publish else None,

@@ -2,7 +2,7 @@
 
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -15,13 +15,13 @@ from papers_pipeline.models import FailureAttempt, Paper, PipelineState
 from papers_pipeline.pipeline import remove_papers
 from papers_pipeline.state import load_state, save_state
 
-NOW = datetime(2026, 12, 10, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 10, tzinfo=UTC)
 KEPT = Paper(
     identifier="arxiv:2401.12345",
     title="Kept",
     abstract="Abstract.",
     authors=("A. Author",),
-    published=datetime(2024, 1, 2, tzinfo=timezone.utc),
+    published=datetime(2024, 1, 2, tzinfo=UTC),
     url="https://arxiv.org/abs/2401.12345",
     source="arxiv",
     input_format="html",
@@ -32,7 +32,7 @@ DROPPED = KEPT.model_copy(
     update={
         "identifier": "arxiv:2307.12950v3",
         "title": "Dropped",
-        "published": datetime(2023, 7, 24, tzinfo=timezone.utc),
+        "published": datetime(2023, 7, 24, tzinfo=UTC),
         "arxiv_id": "2307.12950v3",
     }
 )
@@ -156,6 +156,7 @@ def test_remove_command_reports_an_unknown_identifier(tmp_path: Path) -> None:
         cwd=tmp_path,
         capture_output=True,
         text=True,
+        check=False,
     )
 
     assert (result.returncode, result.stderr) == (

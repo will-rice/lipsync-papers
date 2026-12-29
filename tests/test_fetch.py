@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
 import httpx
@@ -24,6 +24,7 @@ from papers_pipeline.config import (
     TopicConfig,
 )
 from papers_pipeline.errors import InfrastructureError, SourceUnavailableError
+from papers_pipeline.fetch import fetch_all
 from papers_pipeline.http import Deadline, RequestClient
 from papers_pipeline.models import (
     BackfillProgress,
@@ -31,10 +32,9 @@ from papers_pipeline.models import (
     SourceContinuation,
     SourceRecord,
 )
-from papers_pipeline.fetch import fetch_all
 from papers_pipeline.state import load_state, save_state
 
-NOW = datetime(2026, 9, 23, 18, 29, 6, tzinfo=timezone.utc)
+NOW = datetime(2026, 9, 23, 18, 29, 6, tzinfo=UTC)
 
 
 def source_record(
@@ -663,7 +663,7 @@ async def test_backfill_stops_at_its_start_date() -> None:
     first = await fetch_all(config, PipelineState(), {"arxiv": adapter}, factory, NOW)
     second = await fetch_all(config, first.state, {"arxiv": adapter}, factory, NOW)
 
-    limit = datetime.combine(start, time.min, tzinfo=timezone.utc)
+    limit = datetime.combine(start, time.min, tzinfo=UTC)
     assert adapter.windows[1] == FetchWindow(start=limit, end=NOW - timedelta(days=7))
     assert first.events[-1] == f"arxiv: backfill complete to {start}"
     assert len(adapter.windows) == 3  # second run fetches only the lookback window
@@ -756,13 +756,14 @@ async def test_resumed_fetch_gets_a_full_page_budget_every_run(
     )
     requests_per_run: list[int] = []
     state = PipelineState()
+    requests: list[httpx.URL] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        requests.append(request.url)
+        return respond(request)
+
     for _ in range(4):
-        requests: list[httpx.URL] = []
-
-        def handle(request: httpx.Request) -> httpx.Response:
-            requests.append(request.url)
-            return respond(request)
-
+        requests.clear()
         result = await fetch_all(
             config,
             state,
@@ -782,10 +783,10 @@ async def test_resumed_fetch_gets_a_full_page_budget_every_run(
 @pytest.mark.asyncio
 async def test_outage_longer_than_lookback_is_fetched_from_the_last_success() -> None:
     config = pipeline_config(adapter_config("arxiv", lookback_days=7))
-    last_success = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    next_run = datetime(2026, 1, 31, tzinfo=timezone.utc)
+    last_success = datetime(2026, 1, 1, tzinfo=UTC)
+    next_run = datetime(2026, 1, 31, tzinfo=UTC)
     missed = source_record(
-        "arxiv", "missed", published=datetime(2026, 1, 6, tzinfo=timezone.utc)
+        "arxiv", "missed", published=datetime(2026, 1, 6, tzinfo=UTC)
     )
     adapter = RecordingAdapter("arxiv", pages=[page()])
     factory, _, _ = client_factory(config.fetch)
@@ -963,13 +964,14 @@ async def test_resumed_catch_up_completes_and_records_success(
     adapter = build_adapters(config, {})[name]
     state = PipelineState()
     requests_per_run: list[int] = []
+    requests: list[httpx.URL] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        requests.append(request.url)
+        return respond(request)
+
     for _ in range(3):
-        requests: list[httpx.URL] = []
-
-        def handle(request: httpx.Request) -> httpx.Response:
-            requests.append(request.url)
-            return respond(request)
-
+        requests.clear()
         result = await fetch_all(
             config,
             state,
@@ -1015,7 +1017,7 @@ def one_paper_per_day_table(
     over_limit = FetchPage(records=(), next_cursor=None, capped=True)
     table = {(a, b): over_limit for a in days for b in days if a < b}
     for day in days:
-        published = datetime.combine(day, time.min, tzinfo=timezone.utc)
+        published = datetime.combine(day, time.min, tzinfo=UTC)
         table[(day, day)] = page(
             source_record(source, day.isoformat(), published=published)
         )
@@ -1043,7 +1045,7 @@ async def test_dense_catch_up_walks_bounded_windows_without_losing_a_paper() -> 
     config = pipeline_config(
         adapter_config("arxiv", lookback_days=7, max_pages=10, max_results=500)
     )
-    last_success = datetime(2026, 7, 1, tzinfo=timezone.utc)
+    last_success = datetime(2026, 7, 1, tzinfo=UTC)
     adapter = DayTableAdapter(
         "arxiv",
         one_paper_per_day_table("arxiv", last_success.date(), date(2026, 10, 6)),
@@ -1246,9 +1248,7 @@ async def test_outage_between_spans_resumes_where_the_walk_stopped() -> None:
 @pytest.mark.asyncio
 async def test_split_span_saved_by_an_earlier_version_walks_on_to_now() -> None:
     config = pipeline_config(adapter_config("arxiv", lookback_days=7))
-    span_end = datetime.combine(
-        (NOW - timedelta(days=3)).date(), time.max, tzinfo=timezone.utc
-    )
+    span_end = datetime.combine((NOW - timedelta(days=3)).date(), time.max, tzinfo=UTC)
     saved = SourceContinuation(
         cursor="resume", window_start=NOW - timedelta(days=7), window_end=span_end
     )

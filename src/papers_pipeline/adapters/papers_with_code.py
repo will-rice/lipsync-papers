@@ -205,7 +205,7 @@ def parse_papers_with_code(item: object) -> SourceRecord:
     if not paper_id or not title or not published_text or not pdf_url:
         raise PaperError("Papers With Code record lacks id, title, date, or PDF")
     try:
-        published = datetime.fromisoformat(published_text.replace("Z", "+00:00"))
+        published = datetime.fromisoformat(published_text)
     except ValueError as error:
         raise PaperError(
             "Papers With Code record lacks id, title, date, or PDF"

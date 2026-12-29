@@ -1,13 +1,12 @@
-from datetime import datetime, timezone
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal, TypedDict, cast
 
 import httpx
 import pytest
 
-from papers_pipeline.config import TopicConfig
-from papers_pipeline.config import AdapterConfig, FetchConfig
+from papers_pipeline.config import AdapterConfig, FetchConfig, TopicConfig
 from papers_pipeline.http import Deadline, RequestClient
 from papers_pipeline.models import Paper, SourceRecord
 
@@ -49,7 +48,7 @@ def source_record() -> SourceRecord:
         title=" Neural   Speech\nRecognition ",
         abstract=" A system for speech understanding. ",
         authors=(" Ada  Lovelace ", " Grace\nHopper "),
-        published=datetime(2024, 1, 2, 12, 30, tzinfo=timezone.utc),
+        published=datetime(2024, 1, 2, 12, 30, tzinfo=UTC),
         url="https://example.test/papers/semantic-1",
         input_format="pdf",
         input_url="https://example.test/papers/semantic-1.pdf",
@@ -66,7 +65,7 @@ def paper() -> Paper:
         title="Neural Speech Recognition",
         abstract="A system for speech understanding.",
         authors=("Ada Lovelace", "Grace Hopper"),
-        published=datetime(2024, 1, 2, 12, 30, tzinfo=timezone.utc),
+        published=datetime(2024, 1, 2, 12, 30, tzinfo=UTC),
         url="https://example.test/papers/semantic-1",
         source="semantic_scholar",
         input_format="pdf",

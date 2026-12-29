@@ -206,7 +206,7 @@ class RemoteDownloader:
 
         validated = _validate_addresses(addresses, url)
         # Stable preference avoids DNS-order-dependent behavior.
-        address = sorted(validated, key=lambda item: (item.version, item.packed))[0]
+        address = min(validated, key=lambda item: (item.version, item.packed))
         host_header = _host_header(host, port, parts.scheme)
         target = parts.path or "/"
         if parts.query:

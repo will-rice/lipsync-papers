@@ -118,7 +118,7 @@ async def test_retryable_network_failures_back_off_until_exhausted(
     )
 
     with pytest.raises(
-        InfrastructureError, match="request retries exhausted: https://example.test"
+        InfrastructureError, match=r"request retries exhausted: https://example\.test"
     ):
         await client.get_text("https://example.test", {}, {})
 
@@ -150,7 +150,7 @@ async def test_retryable_protocol_failures_back_off_until_exhausted(
     )
 
     with pytest.raises(
-        InfrastructureError, match="request retries exhausted: https://example.test"
+        InfrastructureError, match=r"request retries exhausted: https://example\.test"
     ):
         await client.get_text("https://example.test", {}, {})
 
@@ -208,7 +208,7 @@ async def test_redirect_302_is_not_treated_as_success(
     )
 
     with pytest.raises(
-        InfrastructureError, match="redirect HTTP 302: https://example.test"
+        InfrastructureError, match=r"redirect HTTP 302: https://example\.test"
     ):
         await client.get_text("https://example.test", {}, {})
 
@@ -236,7 +236,7 @@ async def test_too_many_redirects_fails_immediately(
     )
 
     with pytest.raises(
-        InfrastructureError, match="too many redirects: https://example.test"
+        InfrastructureError, match=r"too many redirects: https://example\.test"
     ):
         await client.get_text("https://example.test", {}, {})
 
@@ -264,7 +264,7 @@ async def test_non_retryable_404_fails_immediately(
     )
 
     with pytest.raises(
-        InfrastructureError, match="permanent HTTP 404: https://example.test"
+        InfrastructureError, match=r"permanent HTTP 404: https://example\.test"
     ):
         await client.get_text("https://example.test", {}, {})
 

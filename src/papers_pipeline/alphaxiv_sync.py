@@ -109,13 +109,14 @@ async def sync(
     """
     blocked = await check_blocked_papers(inventory, arxiv_transport, sleep)
     headers = {"Authorization": f"Bearer {api_key}"}
+    post_statuses: list[int] = []
+
+    async def record_post_status(response: httpx2.Response) -> None:
+        if response.request.method == "POST":
+            post_statuses.append(response.status_code)
+
     for attempt in range(SYNC_ATTEMPTS):
-        post_statuses: list[int] = []
-
-        async def record_post_status(response: httpx2.Response) -> None:
-            if response.request.method == "POST":
-                post_statuses.append(response.status_code)
-
+        post_statuses.clear()
         try:
             async with httpx2.AsyncClient(
                 headers=headers,
@@ -131,7 +132,9 @@ async def sync(
             last_status = post_statuses[-1] if post_statuses else None
             if attempt == SYNC_ATTEMPTS - 1 or not is_transient(error, last_status):
                 raise
-            logging.warning("alphaXiv sync attempt %d failed: %s", attempt + 1, error)
+            logging.getLogger(__name__).warning(
+                "alphaXiv sync attempt %d failed: %s", attempt + 1, error
+            )
         await sleep(SYNC_RETRY_SECONDS * 2**attempt)
 
 
@@ -215,7 +218,7 @@ async def check_blocked_papers(
                 ValueError,
             ) as error:
                 unchecked = identifiers[index:]
-                logging.warning(
+                logging.getLogger(__name__).warning(
                     "arXiv withdrawal check stopped, leaving %d papers as they "
                     "were: %s",
                     len(unchecked),
@@ -280,7 +283,7 @@ async def sync_collection(
                 tool,
                 {"folder_id": folder["folder_id"], "paper_ids_or_urls": list(batch)},
             )
-    logging.info(
+    logging.getLogger(__name__).info(
         "Saved %d papers to and removed %d dropped or withdrawn papers from "
         "alphaXiv folder %r",
         len(identifiers),

@@ -2,7 +2,7 @@ import base64
 import json
 import re
 from collections.abc import Sequence
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from xml.etree import ElementTree
 
 from papers_pipeline.adapters.base import FetchPage, FetchWindow, collect_records
@@ -286,7 +286,7 @@ def _required_datetime(value: str, *, field: str, identifier: str) -> datetime:
     if not value:
         raise PaperError(f"arxiv record missing {field} timestamp: {identifier}")
     try:
-        published = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        published = datetime.fromisoformat(value)
     except ValueError as error:
         raise PaperError(
             f"arxiv record invalid {field} timestamp: {identifier}"
@@ -308,6 +308,6 @@ def _clean(value: str) -> str:
 
 
 def _windowed_query(query: str, window: FetchWindow) -> str:
-    start = window.start.astimezone(timezone.utc).strftime("%Y%m%d%H%M")
-    end = window.end.astimezone(timezone.utc).strftime("%Y%m%d%H%M")
+    start = window.start.astimezone(UTC).strftime("%Y%m%d%H%M")
+    end = window.end.astimezone(UTC).strftime("%Y%m%d%H%M")
     return f"({query}) AND submittedDate:[{start} TO {end}]"

@@ -1,9 +1,10 @@
 """Configuration schema and preflight validation for the papers pipeline."""
 
 import re
+from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
-from typing import Any, Literal, Mapping
+from typing import Any, Literal
 
 import yaml
 from pydantic import (
@@ -15,7 +16,7 @@ from pydantic import (
     model_validator,
 )
 
-from papers_pipeline.errors import ConfigError as ConfigError
+from papers_pipeline.errors import ConfigError
 
 AdapterName = Literal[
     "arxiv",

@@ -11,25 +11,24 @@ import threading
 import time
 import zlib
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import ClassVar
 from urllib.parse import urlsplit
 
 import pypandoc
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
-
+from papers_pipeline import convert
+from papers_pipeline.adapters.arxiv import ArxivAdapter
+from papers_pipeline.adapters.base import FetchWindow
 from papers_pipeline.batching import (
     Batch,
     expected_figures,
     expected_markdown,
     infer_backlog,
 )
-from papers_pipeline.front_matter import with_front_matter
-from papers_pipeline.adapters.arxiv import ArxivAdapter
-from papers_pipeline.adapters.base import FetchWindow
 from papers_pipeline.config import AdapterConfig, ConcurrencyConfig
 from papers_pipeline.convert import (
     CommandRunner,
@@ -42,13 +41,13 @@ from papers_pipeline.convert import (
     requeue_outdated_conversions,
     write_figure,
 )
-from papers_pipeline import convert
 from papers_pipeline.errors import (
     ConverterCrashError,
     InfrastructureError,
     PaperError,
     RateLimitedError,
 )
+from papers_pipeline.front_matter import with_front_matter
 from papers_pipeline.http import RequestClient
 from papers_pipeline.models import FailureAttempt, InputFormat, Paper, PipelineState
 from papers_pipeline.remote import (
@@ -57,7 +56,7 @@ from papers_pipeline.remote import (
     RemoteDownloader,
 )
 
-NOW = datetime(2026, 9, 23, 2, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 9, 23, 2, 0, tzinfo=UTC)
 FIXTURES = Path(__file__).parent / "fixtures" / "conversion"
 CONCURRENCY = ConcurrencyConfig(html=2, latex=1, pdf=1)
 
@@ -70,7 +69,7 @@ def paper(identifier: str, *, input_format: InputFormat) -> Paper:
         title=f"{identifier} title",
         abstract=f"{identifier} abstract",
         authors=("A. Author",),
-        published=datetime(2024, 1, 2, tzinfo=timezone.utc),
+        published=datetime(2024, 1, 2, tzinfo=UTC),
         url=f"https://example.test/{identifier}",
         source=source,
         input_format=input_format,
@@ -239,10 +238,7 @@ async def test_command_runner_timeout_terminates_child_and_preserves_output(
     # The task's first step spawns the child and has not yet armed the timeout.
     # Blocking the event loop holds the timeout back until the child is ready.
     await asyncio.sleep(0)
-    deadline = time.monotonic() + 60
-    while not output_file.exists():
-        assert time.monotonic() < deadline
-        time.sleep(0.01)
+    _block_until_exists(output_file)
 
     # One document outrunning the converter fails that paper, not the run.
     with pytest.raises(PaperError, match="conversion timed out after 0s:") as exc_info:
@@ -434,7 +430,7 @@ async def test_command_runner_reports_unknown_exit_as_crash_with_bounded_output(
 ):
     script = "import sys; print('#' * 5000 + 'end', file=sys.stderr); sys.exit(1)"
 
-    with pytest.raises(ConverterCrashError, match="end$") as exc_info:
+    with pytest.raises(ConverterCrashError, match=r"end$") as exc_info:
         await CommandRunner().run([sys.executable, "-c", script], timeout=5)
     assert str(exc_info.value).count("#") == 1997
 
@@ -475,8 +471,8 @@ async def test_arxiv_adapter_pdf_url_downloads_without_redirect(
 ) -> None:
     page = await ArxivAdapter().fetch(
         FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         None,
         arxiv_client,
@@ -1800,6 +1796,14 @@ def _sleeping_child_script(pid_file: Path, ready_file: Path | None = None) -> st
     )
 
 
+def _block_until_exists(path: Path) -> None:
+    """Wait for a file without letting the event loop run anything else."""
+    deadline = time.monotonic() + 60
+    while not path.exists():
+        assert time.monotonic() < deadline
+        time.sleep(0.01)
+
+
 async def _wait_for_file(path: Path, *, timeout: float = 5.0) -> str:
     async with asyncio.timeout(timeout):
         while not path.exists():
@@ -2033,6 +2037,39 @@ async def test_real_converters_turn_a_pdf_and_arxiv_html_into_markdown(
         f"{expected_figures(tmp_path, from_html).name}/figure-1.webp" in html_markdown
     )
     assert f"{expected_figures(tmp_path, from_html).name}/figure-3.svg" in html_markdown
+
+
+@pytest.mark.conversion
+@pytest.mark.asyncio
+async def test_real_docling_reads_a_scanned_pdf(
+    tmp_path: Path, state: PipelineState
+) -> None:
+    # A page that is only a bitmap has no text layer, so this needs OCR, whose
+    # models load on first use: the other conversions pass even if they cannot.
+    scan = tmp_path / "scan.pdf"
+    page = Image.new("RGB", (1240, 1754), "white")
+    ImageDraw.Draw(page).text(
+        (120, 200),
+        "This page is only a bitmap image.",
+        fill="black",
+        font=ImageFont.load_default(size=48),
+    )
+    page.save(scan, resolution=150)
+    scanned = paper("doi:scan", input_format="pdf")
+
+    result = await convert_batch(
+        Batch(papers=(scanned,), estimated_cost=1),
+        tmp_path,
+        state,
+        CONCURRENCY,
+        CommandRunner(),
+        FakeMaterializer(fixtures={scanned.input_url: scan}),
+        NOW,
+    )
+
+    assert result.failed == ()
+    markdown = expected_markdown(tmp_path, scanned).read_text(encoding="utf-8")
+    assert "only a bitmap image" in markdown
 
 
 def png(width: int, height: int) -> bytes:

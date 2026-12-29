@@ -1,10 +1,10 @@
-from collections.abc import Callable, Iterator, Mapping, Sequence
+import re
+import shutil
+from collections.abc import Callable, Generator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, time
 from pathlib import Path
-import re
-import shutil
 
 from papers_pipeline.adapters.base import Adapter
 from papers_pipeline.batching import (
@@ -32,8 +32,8 @@ from papers_pipeline.indexing import (
 )
 from papers_pipeline.inventory import read_inventory, write_inventory
 from papers_pipeline.models import Paper, PipelineState
-from papers_pipeline.preflight import ToolLookup, validate_required_tools
 from papers_pipeline.normalize import deduplicate, normalize
+from papers_pipeline.preflight import ToolLookup, validate_required_tools
 from papers_pipeline.state import load_state, save_state
 from papers_pipeline.summary import RunSummary, SourceCounts, write_actions_summary
 from papers_pipeline.topics import TopicDecision, build_topic_gate
@@ -67,7 +67,7 @@ class Dependencies:
 def report_infrastructure_failure(
     paths: PipelinePaths,
     summary: RunSummary,
-) -> Iterator[None]:
+) -> Generator[None]:
     try:
         yield
     except InfrastructureError as error:
@@ -81,7 +81,7 @@ def _timed(
     summary: RunSummary,
     stage: str,
     monotonic: Callable[[], float],
-) -> Iterator[None]:
+) -> Generator[None]:
     started = monotonic()
     try:
         yield

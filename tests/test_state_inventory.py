@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -17,7 +17,7 @@ from papers_pipeline.state import load_state, save_state
 
 def paper(
     identifier: str = "arxiv:2401.00001",
-    published: datetime = datetime(2024, 1, 2, tzinfo=timezone.utc),
+    published: datetime = datetime(2024, 1, 2, tzinfo=UTC),
 ) -> Paper:
     return Paper(
         identifier=identifier,
@@ -35,7 +35,7 @@ def paper(
 
 def test_inventory_round_trip_is_chronological(tmp_path: Path) -> None:
     path = tmp_path / "papers.csv"
-    newer = datetime(2025, 1, 1, tzinfo=timezone.utc)
+    newer = datetime(2025, 1, 1, tzinfo=UTC)
     write_inventory(path, [paper("ss:2"), paper("arxiv:0", newer), paper("arxiv:1")])
 
     assert [item.identifier for item in read_inventory(path)] == [
@@ -63,14 +63,14 @@ def test_state_round_trip_is_atomic_and_only_stores_state_fields(
         continuations={
             "arxiv": SourceContinuation(
                 cursor="cursor-2",
-                window_start=datetime(2026, 9, 16, 2, 0, tzinfo=timezone.utc),
-                window_end=datetime(2026, 9, 23, 2, 0, tzinfo=timezone.utc),
+                window_start=datetime(2026, 9, 16, 2, 0, tzinfo=UTC),
+                window_end=datetime(2026, 9, 23, 2, 0, tzinfo=UTC),
             )
         },
         failures={
             "arxiv:1": [
                 FailureAttempt(
-                    occurred_at=datetime(2026, 9, 23, 2, 0, tzinfo=timezone.utc),
+                    occurred_at=datetime(2026, 9, 23, 2, 0, tzinfo=UTC),
                     error="converter exited 1",
                 )
             ]
@@ -109,7 +109,7 @@ def test_state_without_fetched_through_loads_and_round_trips_it(
 ) -> None:
     path = tmp_path / ".papers-state.yml"
     path.write_text("continuations: {}\nfailures: {}\n", encoding="utf-8")
-    fetched_at = datetime(2026, 9, 23, 2, 0, tzinfo=timezone.utc)
+    fetched_at = datetime(2026, 9, 23, 2, 0, tzinfo=UTC)
 
     state = load_state(path)
     save_state(
@@ -125,5 +125,5 @@ def test_continuation_window_requires_utc() -> None:
         SourceContinuation(
             cursor="next",
             window_start=datetime.fromisoformat("2026-09-22T22:00:00-04:00"),
-            window_end=datetime(2026, 9, 23, 2, 0, tzinfo=timezone.utc),
+            window_end=datetime(2026, 9, 23, 2, 0, tzinfo=UTC),
         )

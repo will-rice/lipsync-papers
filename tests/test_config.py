@@ -159,7 +159,7 @@ def test_plugin_reference_must_use_module_function_format(
     _write_yaml(valid_config, data)
 
     with pytest.raises(
-        ConfigError, match="topic.plugin must use module:function format"
+        ConfigError, match=r"topic\.plugin must use module:function format"
     ):
         load_config(valid_config, {})
 

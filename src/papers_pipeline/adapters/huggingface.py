@@ -88,8 +88,10 @@ class HuggingFaceAdapter:
             # A larger budget was not available, so retrying cannot finish this day.
             errors = (
                 *errors,
-                f"huggingface day {current_date.isoformat()} reached the budget of "
-                f"{config.max_results} papers; any papers past it were not fetched",
+                (
+                    f"huggingface day {current_date.isoformat()} reached the budget of "
+                    f"{config.max_results} papers; any papers past it were not fetched"
+                ),
             )
 
         previous_date = current_date - timedelta(days=1)
@@ -184,7 +186,7 @@ def _required_datetime(value: object, *, identifier: str) -> datetime:
     if not isinstance(value, str):
         raise PaperError(f"huggingface record invalid publishedAt: {identifier}")
     try:
-        published = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        published = datetime.fromisoformat(value)
     except ValueError as error:
         raise PaperError(
             f"huggingface record invalid publishedAt: {identifier}"

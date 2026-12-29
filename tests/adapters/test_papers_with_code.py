@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, cast
 
 import pytest
@@ -34,8 +34,8 @@ async def test_papers_with_code_uses_opaque_continuation_and_honors_api_next_url
     recording_client = cast(Any, papers_with_code_client)
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=recording_client,
@@ -44,8 +44,8 @@ async def test_papers_with_code_uses_opaque_continuation_and_honors_api_next_url
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=recording_client,
@@ -84,8 +84,8 @@ async def test_papers_with_code_last_non_empty_page_without_api_next_stops_enume
 
     page = await PapersWithCodeAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=client,
@@ -109,8 +109,8 @@ async def test_papers_with_code_local_truncation_on_final_page_resumes_without_s
 
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=papers_with_code_last_local_truncation_client,
@@ -118,8 +118,8 @@ async def test_papers_with_code_local_truncation_on_final_page_resumes_without_s
     )
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=papers_with_code_last_local_truncation_client,
@@ -145,8 +145,8 @@ async def test_papers_with_code_record_fields_normalize_correctly(
 ) -> None:
     page = await PapersWithCodeAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=papers_with_code_client,
@@ -171,8 +171,8 @@ async def test_papers_with_code_keeps_valid_records_and_requires_conversion_inpu
 ) -> None:
     page = await PapersWithCodeAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=papers_with_code_malformed_client,
@@ -193,8 +193,8 @@ async def test_papers_with_code_out_of_window_page_preserves_progress_for_contin
     adapter = PapersWithCodeAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=papers_with_code_out_of_window_only_client,
@@ -203,8 +203,8 @@ async def test_papers_with_code_out_of_window_page_preserves_progress_for_contin
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=papers_with_code_out_of_window_only_client,
@@ -226,8 +226,8 @@ async def test_papers_with_code_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await PapersWithCodeAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=papers_with_code_malformed_only_client,
@@ -252,8 +252,8 @@ async def test_papers_with_code_rejects_untrusted_next_urls(
     with pytest.raises(InfrastructureError, match="invalid papers_with_code next url"):
         await PapersWithCodeAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=papers_with_code_untrusted_next_client,
@@ -281,8 +281,8 @@ async def test_papers_with_code_failures_are_explicit(
     with pytest.raises(InfrastructureError, match=message):
         await PapersWithCodeAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=client,

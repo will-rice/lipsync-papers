@@ -24,7 +24,7 @@ class GitRepository:
     def commit(self, paths: Sequence[Path], message: str) -> None:
         relative = self._relative_paths(paths)
         if not relative:
-            return None
+            return
 
         try:
             relative = [
@@ -33,7 +33,7 @@ class GitRepository:
                 if (self.root / path).exists() or self._is_tracked(path)
             ]
             if not relative:
-                return None
+                return
             subprocess.run(
                 ["git", "add", "-A", "--", *relative],
                 cwd=self.root,

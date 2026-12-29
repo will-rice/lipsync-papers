@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
@@ -46,8 +46,8 @@ async def test_biorxiv_uses_opaque_offset_continuation(
     recording_client = cast(Any, biorxiv_client)
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=recording_client,
@@ -56,8 +56,8 @@ async def test_biorxiv_uses_opaque_offset_continuation(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=recording_client,
@@ -109,8 +109,8 @@ async def test_biorxiv_local_truncation_resumes_raw_page_without_duplicates(
     adapter = BiorxivCrossrefAdapter()
     config = biorxiv_config.model_copy(update={"page_size": 4, "max_results": 2})
     window = FetchWindow(
-        start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-        end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+        start=datetime(2024, 1, 1, tzinfo=UTC),
+        end=datetime(2024, 1, 8, tzinfo=UTC),
     )
 
     first = await adapter.fetch(window, None, client, config)
@@ -145,8 +145,8 @@ async def test_crossref_uses_opaque_cursor_and_prefers_html_conversion_input(
     recording_client = cast(Any, crossref_client)
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=recording_client,
@@ -155,8 +155,8 @@ async def test_crossref_uses_opaque_cursor_and_prefers_html_conversion_input(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=recording_client,
@@ -196,8 +196,8 @@ async def test_crossref_last_non_empty_page_without_next_cursor_stops_enumeratio
 
     page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=client,
@@ -219,8 +219,8 @@ async def test_crossref_local_truncation_on_final_page_resumes_without_skip_or_d
 
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=crossref_last_local_truncation_client,
@@ -228,8 +228,8 @@ async def test_crossref_local_truncation_on_final_page_resumes_without_skip_or_d
     )
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=crossref_last_local_truncation_client,
@@ -255,8 +255,8 @@ async def test_crossref_partial_dates_default_missing_month_and_day(
 ) -> None:
     first_page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=crossref_client,
@@ -265,16 +265,16 @@ async def test_crossref_partial_dates_default_missing_month_and_day(
 
     second_page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=crossref_client,
         config=crossref_config,
     )
 
-    assert first_page.records[0].published == datetime(2024, 1, 1, tzinfo=timezone.utc)
-    assert second_page.records[0].published == datetime(2024, 1, 1, tzinfo=timezone.utc)
+    assert first_page.records[0].published == datetime(2024, 1, 1, tzinfo=UTC)
+    assert second_page.records[0].published == datetime(2024, 1, 1, tzinfo=UTC)
 
 
 @pytest.mark.asyncio
@@ -284,8 +284,8 @@ async def test_biorxiv_keeps_valid_records_and_surfaces_malformed_neighbors(
 ) -> None:
     page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=biorxiv_malformed_client,
@@ -305,8 +305,8 @@ async def test_crossref_keeps_valid_records_and_surfaces_missing_full_text(
 ) -> None:
     page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=crossref_malformed_client,
@@ -327,8 +327,8 @@ async def test_biorxiv_out_of_window_page_preserves_progress_for_continuation(
     adapter = BiorxivCrossrefAdapter()
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=biorxiv_out_of_window_only_client,
@@ -337,8 +337,8 @@ async def test_biorxiv_out_of_window_page_preserves_progress_for_continuation(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=biorxiv_out_of_window_only_client,
@@ -360,8 +360,8 @@ async def test_crossref_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await BiorxivCrossrefAdapter().fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=crossref_malformed_only_client,
@@ -384,8 +384,8 @@ async def test_invalid_provider_is_rejected_before_fetch(
     with pytest.raises(ConfigError, match="provider must be biorxiv or crossref"):
         await BiorxivCrossrefAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=crossref_client,
@@ -417,8 +417,8 @@ async def test_combined_adapter_invalid_pages_are_infrastructure_failures(
     with pytest.raises(InfrastructureError, match=message):
         await BiorxivCrossrefAdapter().fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=client,

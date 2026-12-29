@@ -1,14 +1,14 @@
 import subprocess
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Sequence
 
 import pytest
 
+from papers_pipeline.batching import expected_markdown
 from papers_pipeline.convert import CommandRunner
 from papers_pipeline.errors import InfrastructureError, PaperError
 from papers_pipeline.formatting import format_changed, shard_paths
-from papers_pipeline.batching import expected_markdown
 from papers_pipeline.indexing import (
     RECENT_PAPERS,
     title_index_paths,
@@ -135,9 +135,7 @@ def test_shard_paths_partitions_sorted_corpus_exactly_once(tmp_path: Path) -> No
     ]
 
     shards = [
-        shard_paths(
-            list(reversed(corpus)) + [corpus[1], corpus[3], corpus[1]], index, 3
-        )
+        shard_paths([*reversed(corpus), corpus[1], corpus[3], corpus[1]], index, 3)
         for index in range(3)
     ]
     ordered = tuple(sorted(corpus))
@@ -181,9 +179,9 @@ def test_write_index_is_deterministic_and_skips_unchanged_rewrites(
         encoding="utf-8",
     )
     papers = (
-        paper("paper:3", published=datetime(2025, 1, 3, 9, tzinfo=timezone.utc)),
-        paper("paper:1", published=datetime(2025, 1, 1, 9, tzinfo=timezone.utc)),
-        paper("paper:2", published=datetime(2025, 1, 2, 9, tzinfo=timezone.utc)),
+        paper("paper:3", published=datetime(2025, 1, 3, 9, tzinfo=UTC)),
+        paper("paper:1", published=datetime(2025, 1, 1, 9, tzinfo=UTC)),
+        paper("paper:2", published=datetime(2025, 1, 2, 9, tzinfo=UTC)),
     )
 
     index_path = write_index(tmp_path, papers)
@@ -206,7 +204,7 @@ def test_write_index_lists_only_the_most_recent_papers(tmp_path: Path) -> None:
         "<!-- papers-index:start -->\n<!-- papers-index:end -->\n", encoding="utf-8"
     )
     papers = [
-        paper(f"paper:{day:02d}", published=datetime(2025, 1, day, tzinfo=timezone.utc))
+        paper(f"paper:{day:02d}", published=datetime(2025, 1, day, tzinfo=UTC))
         for day in range(1, RECENT_PAPERS + 2)
     ]
 
@@ -218,11 +216,11 @@ def test_write_index_lists_only_the_most_recent_papers(tmp_path: Path) -> None:
 
 
 def test_title_index_lists_every_paper_by_year_newest_first(tmp_path: Path) -> None:
-    older = paper("paper:1", published=datetime(2024, 5, 1, tzinfo=timezone.utc))
-    pending = paper(
-        "paper:2", published=datetime(2025, 1, 3, tzinfo=timezone.utc)
-    ).model_copy(update={"title": "Rates [draft]"})
-    converted = paper("paper:3", published=datetime(2025, 2, 4, tzinfo=timezone.utc))
+    older = paper("paper:1", published=datetime(2024, 5, 1, tzinfo=UTC))
+    pending = paper("paper:2", published=datetime(2025, 1, 3, tzinfo=UTC)).model_copy(
+        update={"title": "Rates [draft]"}
+    )
+    converted = paper("paper:3", published=datetime(2025, 2, 4, tzinfo=UTC))
     markdown = expected_markdown(tmp_path, converted)
     markdown.parent.mkdir(parents=True)
     markdown.write_text("converted\n", encoding="utf-8")
@@ -263,12 +261,12 @@ def test_write_index_preserves_bytes_outside_generated_section(tmp_path: Path) -
 
     write_index(
         tmp_path,
-        (paper("paper:1", published=datetime(2025, 1, 1, tzinfo=timezone.utc)),),
+        (paper("paper:1", published=datetime(2025, 1, 1, tzinfo=UTC)),),
     )
     first = readme.read_bytes()
     write_index(
         tmp_path,
-        (paper("paper:1", published=datetime(2025, 1, 1, tzinfo=timezone.utc)),),
+        (paper("paper:1", published=datetime(2025, 1, 1, tzinfo=UTC)),),
     )
 
     assert first.startswith(prefix)
@@ -289,13 +287,17 @@ def test_write_index_preserves_bytes_outside_generated_section(tmp_path: Path) -
             "markers are out of order",
         ),
         (
-            "<!-- papers-index:start -->\n<!-- papers-index:start -->\n"
-            "<!-- papers-index:end -->\n",
+            (
+                "<!-- papers-index:start -->\n<!-- papers-index:start -->\n"
+                "<!-- papers-index:end -->\n"
+            ),
             "duplicate start marker",
         ),
         (
-            "<!-- papers-index:start -->\n<!-- papers-index:end -->\n"
-            "<!-- papers-index:end -->\n",
+            (
+                "<!-- papers-index:start -->\n<!-- papers-index:end -->\n"
+                "<!-- papers-index:end -->\n"
+            ),
             "duplicate end marker",
         ),
     ],

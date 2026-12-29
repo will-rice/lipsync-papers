@@ -1,16 +1,16 @@
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import pytest
+from test_fetch import adapter_config, pipeline_config
 
 from papers_pipeline.config import PipelineConfig
 from papers_pipeline.models import BackfillProgress, PipelineState, SourceContinuation
 from papers_pipeline.pipeline import has_more_work
 from papers_pipeline.summary import RunSummary
-from test_fetch import adapter_config, pipeline_config
 
-LIMIT = datetime(1991, 8, 1, tzinfo=timezone.utc)
-LATER = datetime(2020, 1, 1, tzinfo=timezone.utc)
-EARLIER = datetime(2019, 1, 1, tzinfo=timezone.utc)
+LIMIT = datetime(1991, 8, 1, tzinfo=UTC)
+LATER = datetime(2020, 1, 1, tzinfo=UTC)
+EARLIER = datetime(2019, 1, 1, tzinfo=UTC)
 
 
 def config(backfill_start: date | None = date(1991, 8, 1)) -> PipelineConfig:

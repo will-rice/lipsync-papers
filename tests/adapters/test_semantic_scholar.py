@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, cast
 
 import httpx
@@ -36,8 +36,8 @@ async def test_semantic_scholar_uses_declared_api_key_and_opaque_continuation(
     recording_client = cast(Any, semantic_scholar_client)
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=recording_client,
@@ -46,8 +46,8 @@ async def test_semantic_scholar_uses_declared_api_key_and_opaque_continuation(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=recording_client,
@@ -72,8 +72,8 @@ async def test_semantic_scholar_leaves_the_page_budget_to_the_fetch_loop(
     adapter = SemanticScholarAdapter(api_key="secret")
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_client,
@@ -82,8 +82,8 @@ async def test_semantic_scholar_leaves_the_page_budget_to_the_fetch_loop(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=semantic_scholar_client,
@@ -103,8 +103,8 @@ async def test_semantic_scholar_max_results_sets_capped_without_dropping_cursor(
 ) -> None:
     page = await SemanticScholarAdapter(api_key="secret").fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_client,
@@ -125,8 +125,8 @@ async def test_semantic_scholar_record_fields_normalize_correctly(
 ) -> None:
     page = await SemanticScholarAdapter(api_key="secret").fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_client,
@@ -156,8 +156,8 @@ async def test_semantic_scholar_prefers_returned_next_offset_for_sparse_pages(
     recording_client = cast(Any, semantic_scholar_sparse_next_client)
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=recording_client,
@@ -166,8 +166,8 @@ async def test_semantic_scholar_prefers_returned_next_offset_for_sparse_pages(
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=recording_client,
@@ -186,8 +186,8 @@ async def test_semantic_scholar_keeps_valid_records_and_surfaces_malformed_entri
 ) -> None:
     page = await SemanticScholarAdapter(api_key="secret").fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_malformed_client,
@@ -208,8 +208,8 @@ async def test_semantic_scholar_all_out_of_window_page_preserves_progress_for_co
     adapter = SemanticScholarAdapter(api_key="secret")
     first_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_out_of_window_only_client,
@@ -218,8 +218,8 @@ async def test_semantic_scholar_all_out_of_window_page_preserves_progress_for_co
 
     second_page = await adapter.fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=first_page.next_cursor,
         client=semantic_scholar_out_of_window_only_client,
@@ -239,8 +239,8 @@ async def test_semantic_scholar_malformed_only_page_counts_toward_max_results(
 ) -> None:
     page = await SemanticScholarAdapter(api_key="secret").fetch(
         window=FetchWindow(
-            start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-            end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+            start=datetime(2024, 1, 1, tzinfo=UTC),
+            end=datetime(2024, 1, 8, tzinfo=UTC),
         ),
         cursor=None,
         client=semantic_scholar_malformed_only_client,
@@ -265,8 +265,8 @@ async def test_semantic_scholar_authentication_failure_is_explicit(
     with pytest.raises(InfrastructureError, match="authentication failed"):
         await SemanticScholarAdapter(api_key="secret").fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=semantic_scholar_auth_client,
@@ -282,8 +282,8 @@ async def test_semantic_scholar_invalid_json_page_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid JSON from semantic_scholar"):
         await SemanticScholarAdapter(api_key="secret").fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=semantic_scholar_invalid_json_client,
@@ -299,8 +299,8 @@ async def test_semantic_scholar_invalid_payload_is_infrastructure_failure(
     with pytest.raises(InfrastructureError, match="invalid semantic_scholar payload"):
         await SemanticScholarAdapter(api_key="secret").fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 8, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 8, tzinfo=UTC),
             ),
             cursor=None,
             client=semantic_scholar_invalid_payload_client,
@@ -340,8 +340,8 @@ async def test_semantic_scholar_reports_windows_beyond_reachable_results(
     async with client:
         page = await SemanticScholarAdapter(api_key="secret").fetch(
             window=FetchWindow(
-                start=datetime(2024, 1, 1, tzinfo=timezone.utc),
-                end=datetime(2024, 1, 1, 23, tzinfo=timezone.utc),
+                start=datetime(2024, 1, 1, tzinfo=UTC),
+                end=datetime(2024, 1, 1, 23, tzinfo=UTC),
             ),
             cursor=None,
             client=client,

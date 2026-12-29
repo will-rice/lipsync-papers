@@ -1,9 +1,9 @@
-from datetime import datetime, timezone
 import itertools
 import subprocess
 import sys
-from pathlib import Path
 import textwrap
+from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -364,7 +364,7 @@ def stripped_row(source_record: SourceRecord) -> Paper:
                 "source": "arxiv",
                 "source_id": "9812006v1",
                 "arxiv_id": "9812006v1",
-                "published": datetime(1998, 12, 5, 0, 0, 57, tzinfo=timezone.utc),
+                "published": datetime(1998, 12, 5, 0, 0, 57, tzinfo=UTC),
                 "url": "https://arxiv.org/abs/9812006v1",
                 "input_url": "https://arxiv.org/pdf/9812006v1",
             }
@@ -413,7 +413,7 @@ def test_deduplicate_repairs_from_a_date_only_report_with_the_same_title(
         stored,
         "cs/9812006",
         source="semantic_scholar",
-        published=datetime(1998, 12, 5, tzinfo=timezone.utc),
+        published=datetime(1998, 12, 5, tzinfo=UTC),
     )
 
     [row] = deduplicate([report], inventory=[stored])
@@ -430,7 +430,7 @@ def test_deduplicate_keeps_another_archive_with_the_same_number_apart(
         stored,
         "hep-th/9812006v1",
         title="Another Paper",
-        published=datetime(1998, 12, 5, 3, 0, tzinfo=timezone.utc),
+        published=datetime(1998, 12, 5, 3, 0, tzinfo=UTC),
     )
 
     rows = deduplicate([other], inventory=[stored])
@@ -720,7 +720,7 @@ def test_plugin_reference_must_use_module_function_format(
     topic_config: TopicConfig,
 ) -> None:
     with pytest.raises(
-        ConfigError, match="topic.plugin must use module:function format"
+        ConfigError, match=r"topic\.plugin must use module:function format"
     ):
         build_topic_gate(topic_config.model_copy(update={"plugin": "invalid-plugin"}))
 
