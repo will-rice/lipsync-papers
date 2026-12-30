@@ -9,10 +9,12 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1206 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1208 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                   | Source      |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2026-12-26T17:05:05+00:00 | arxiv:2612.42936v1 | [RenderSync: Streaming FLAME-to-Gaussian Avatars with Renderer-Guided Audio-Driven Motion](papers/arxiv-2612-42936v1--941bb714f3c5.md)                                                  | arxiv       |
+| 2026-12-26T05:04:04+00:00 | arxiv:2612.42539v1 | [LTX2.5-SVS: Toward Streaming Joint Singing and Video Generation](papers/arxiv-2612-42539v1--773abe38f094.md)                                                                           | arxiv       |
 | 2026-12-24T18:44:24+00:00 | arxiv:2612.41409v1 | [DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos](papers/arxiv-2612-41409v1--77c981be8ecf.md)                                                                   | arxiv       |
 | 2026-12-24T08:54:38+00:00 | arxiv:2612.40614v1 | [RoboHEARD: An Audio-Visual Dataset for Multi-Speaker Speech Recognition in Real-World Human-Robot Interaction](papers/arxiv-2612-40614v1--f7f1c74cbe6f.md)                             | arxiv       |
 | 2026-12-22T12:19:12+00:00 | arxiv:2612.36901v1 | [AvatarSR: One-Step DiT for Real-Time Real-World Video Super-Resolution of Audio-Driven Talking Heads](papers/arxiv-2612-36901v1--69d622fa8a37.md)                                      | arxiv       |
@@ -41,8 +43,6 @@ The 30 most recent of 1206 papers. Every paper is listed in [papers.csv](papers.
 | 2026-11-03T21:26:23+00:00 | arxiv:2611.05642v1 | [Runway Characters: Serving a 57B Video Diffusion Transformer for Real-Time Conversation](papers/arxiv-2611-05642v1--913a59d6bc14.md)                                                   | arxiv       |
 | 2026-11-02T16:29:25+00:00 | arxiv:2611.03393v2 | [TaoMate-FVSR: Audio-Guided Facial Video Restoration](papers/arxiv-2611-03393v2--3505d5012fd6.md)                                                                                       | arxiv       |
 | 2026-10-25T15:36:49+00:00 | arxiv:2611.18667v1 | [Speaking-Clock Mamba: Phoneme-Conditioned State-Space Modeling for Visual Forced Alignment](papers/arxiv-2611-18667v1--53bce064e011.md)                                                | arxiv       |
-| 2026-10-22T17:59:54+00:00 | arxiv:2610.31747v1 | [AudioLift: Audio-Driven Single Image to Full-Head Gaussian Avatar via Multi-view Video Generation](papers/arxiv-2610-31747v1--3d9a660d7766.md)                                         | arxiv       |
-| 2026-10-22T07:54:40+00:00 | arxiv:2610.30872v1 | [Lip-Focused Audio-Visual Consistency Detects Speech Content Manipulation beyond Coarse Synchronization](papers/arxiv-2610-30872v1--b87185bf8378.md)                                    | arxiv       |
 
 <!-- papers-index:end -->
 
