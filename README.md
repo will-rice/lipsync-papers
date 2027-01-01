@@ -9,10 +9,11 @@ https://www.alphaxiv.org/shared/folder/019f564f-9833-7a27-b1ea-aec52fe9ef9f
 
 # Papers
 
-The 30 most recent of 1210 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
+The 30 most recent of 1211 papers. Every paper is listed in [papers.csv](papers.csv) and converted under [papers/](papers/).
 
 | Published                 | Identifier         | Title                                                                                                                                                                                   | Source      |
 | ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2026-12-30T17:27:56+00:00 | arxiv:2612.48919v1 | [SAVSEN: Multi-channel Audio-Visual Speech Enhancement for Spatial Audio with Wearable Arrays](papers/arxiv-2612-48919v1--9e2eda5265f0.md)                                              | arxiv       |
 | 2026-12-29T08:34:29+00:00 | arxiv:2612.46199v1 | [OR-Talk: Occlusion-Robust Lip Synchronization via Selective Appearance Transport](papers/arxiv-2612-46199v1--d79afe416718.md)                                                          | arxiv       |
 | 2026-12-29T06:16:23+00:00 | arxiv:2612.46015v1 | [Baram Technical Report: Real-Time Audio-Driven Talking-Avatar Video Generation](papers/arxiv-2612-46015v1--cb78f0ffe352.md)                                                            | arxiv       |
 | 2026-12-26T17:05:05+00:00 | arxiv:2612.42936v1 | [RenderSync: Streaming FLAME-to-Gaussian Avatars with Renderer-Guided Audio-Driven Motion](papers/arxiv-2612-42936v1--941bb714f3c5.md)                                                  | arxiv       |
@@ -42,7 +43,6 @@ The 30 most recent of 1210 papers. Every paper is listed in [papers.csv](papers.
 | 2026-11-13T18:42:00+00:00 | arxiv:2611.18822v2 | [LongCat-Video-Avatar 1.6 Technical Report](papers/arxiv-2611-18822v2--3d8b184c3d22.md)                                                                                                 | arxiv       |
 | 2026-11-09T07:16:57+00:00 | arxiv:2611.11989v1 | [MUTE: Multi-Level Alignment Uncoupling Against Talking-Head Exploitation for Voice Protection](papers/arxiv-2611-11989v1--057de8ad4a74.md)                                             | arxiv       |
 | 2026-11-06T07:01:35+00:00 | arxiv:2611.09074v1 | [Emo-LiveSync: Real-Time Universal Lip Synchronization with Explicit Emotion Control](papers/arxiv-2611-09074v1--1bbb9cb7a17c.md)                                                       | arxiv       |
-| 2026-11-03T21:26:23+00:00 | arxiv:2611.05642v1 | [Runway Characters: Serving a 57B Video Diffusion Transformer for Real-Time Conversation](papers/arxiv-2611-05642v1--913a59d6bc14.md)                                                   | arxiv       |
 
 <!-- papers-index:end -->
 
